@@ -3,91 +3,87 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Guide de vente — Groupe DL Solutions Informatiques</title>
-<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<title>Manuel du Représentant — Groupe DL Solutions Informatiques</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=Lato:wght@300;400;700&family=Fira+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
 :root {
-  --navy: #0B1829;
-  --navy-mid: #142235;
-  --navy-light: #1E3348;
-  --accent: #00C2FF;
-  --accent-dim: rgba(0,194,255,0.12);
-  --accent-warm: #FF6B35;
-  --green: #00D4A0;
-  --red: #FF4757;
-  --amber: #FFB830;
-  --text: #E8EDF5;
-  --text-muted: #8A9BB0;
-  --text-dim: #526070;
-  --border: rgba(255,255,255,0.07);
-  --border-accent: rgba(0,194,255,0.25);
-  --card-bg: rgba(255,255,255,0.04);
-  --card-hover: rgba(255,255,255,0.07);
+  --ink: #1A1614;
+  --paper: #F5F0E8;
+  --paper2: #EDE8DC;
+  --paper3: #E3DDD0;
+  --red: #C0392B;
+  --red-light: #F5E6E4;
+  --red-border: #D4847C;
+  --blue: #1A3A5C;
+  --blue-light: #E4EBF3;
+  --blue-border: #7A9DC0;
+  --green: #1A4A2E;
+  --green-light: #E4F0E8;
+  --green-border: #7AAD8C;
+  --gold: #8B6914;
+  --gold-light: #F5EDD0;
+  --gold-border: #C4A84C;
+  --border: #C8BFA8;
+  --muted: #6B5E4A;
+  --dim: #9A8C78;
 }
 
 * { margin:0; padding:0; box-sizing:border-box; }
 
 body {
-  font-family: 'DM Sans', sans-serif;
-  background: var(--navy);
-  color: var(--text);
-  min-height: 100vh;
-  font-size: 15px;
-  line-height: 1.6;
+  font-family: 'Lato', sans-serif;
+  background: var(--paper);
+  color: var(--ink);
+  font-size: 14px;
+  line-height: 1.7;
 }
-
-/* ── SCROLLBAR ── */
-::-webkit-scrollbar { width: 4px; }
-::-webkit-scrollbar-track { background: var(--navy-mid); }
-::-webkit-scrollbar-thumb { background: var(--accent-dim); border-radius: 2px; }
 
 /* ── LAYOUT ── */
 .app { display: flex; min-height: 100vh; }
 
 /* ── SIDEBAR ── */
 .sidebar {
-  width: 260px;
+  width: 280px;
   flex-shrink: 0;
-  background: var(--navy-mid);
-  border-right: 1px solid var(--border);
-  display: flex;
-  flex-direction: column;
+  background: var(--ink);
   position: sticky;
   top: 0;
   height: 100vh;
   overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+}
+
+.sidebar-header {
+  padding: 28px 24px 20px;
+  border-bottom: 1px solid rgba(255,255,255,0.1);
 }
 
 .sidebar-logo {
-  padding: 28px 24px 20px;
-  border-bottom: 1px solid var(--border);
-}
-
-.sidebar-logo .company {
-  font-family: 'DM Serif Display', serif;
-  font-size: 18px;
-  color: var(--accent);
-  letter-spacing: -0.3px;
+  font-family: 'Playfair Display', serif;
+  font-size: 20px;
+  color: #F5F0E8;
   line-height: 1.2;
+  margin-bottom: 6px;
 }
 
-.sidebar-logo .tagline {
-  font-size: 11px;
-  color: var(--text-dim);
-  margin-top: 4px;
+.sidebar-sub {
+  font-size: 10px;
+  font-weight: 700;
   text-transform: uppercase;
-  letter-spacing: 0.1em;
+  letter-spacing: 0.18em;
+  color: rgba(245,240,232,0.4);
 }
 
 .sidebar-nav { padding: 16px 0; flex: 1; }
 
-.nav-section-label {
-  font-size: 10px;
-  font-weight: 600;
+.nav-section {
+  font-size: 9px;
+  font-weight: 700;
   text-transform: uppercase;
-  letter-spacing: 0.12em;
-  color: var(--text-dim);
-  padding: 8px 24px 4px;
+  letter-spacing: 0.2em;
+  color: rgba(245,240,232,0.3);
+  padding: 14px 24px 6px;
 }
 
 .nav-item {
@@ -96,1436 +92,1590 @@ body {
   gap: 10px;
   padding: 9px 24px;
   cursor: pointer;
+  color: rgba(245,240,232,0.55);
+  font-size: 12px;
+  font-weight: 400;
   border-left: 2px solid transparent;
   transition: all 0.15s;
-  color: var(--text-muted);
-  font-size: 13px;
-  font-weight: 400;
+  line-height: 1.3;
 }
 
-.nav-item:hover { color: var(--text); background: var(--card-bg); }
-.nav-item.active { color: var(--accent); border-left-color: var(--accent); background: var(--accent-dim); }
+.nav-item:hover { color: #F5F0E8; background: rgba(255,255,255,0.05); }
+.nav-item.active { color: var(--paper); border-left-color: #C0392B; background: rgba(192,57,43,0.15); }
 
-.nav-dot {
-  width: 6px; height: 6px;
-  border-radius: 50%;
-  background: currentColor;
-  opacity: 0.5;
+.nav-num {
+  font-family: 'Fira Mono', monospace;
+  font-size: 10px;
+  color: rgba(245,240,232,0.25);
   flex-shrink: 0;
+  width: 20px;
 }
 
-.nav-item.active .nav-dot { opacity: 1; }
+.nav-item.active .nav-num { color: var(--red); }
 
 .sidebar-footer {
   padding: 16px 24px;
-  border-top: 1px solid var(--border);
-  font-size: 11px;
-  color: var(--text-dim);
+  border-top: 1px solid rgba(255,255,255,0.08);
+  font-size: 10px;
+  color: rgba(245,240,232,0.3);
+  line-height: 1.8;
 }
 
-.sidebar-footer a { color: var(--accent); text-decoration: none; }
-
-/* ── MAIN CONTENT ── */
+/* ── MAIN ── */
 .main {
   flex: 1;
   overflow-y: auto;
   overflow-x: hidden;
+  background: var(--paper);
 }
 
 /* ── SECTIONS ── */
 .section {
   display: none;
-  padding: 48px 52px;
-  max-width: 900px;
-  animation: fadeIn 0.2s ease;
+  padding: 52px 56px 80px;
+  max-width: 820px;
+  animation: appear 0.2s ease;
 }
 
 .section.active { display: block; }
 
-@keyframes fadeIn {
-  from { opacity: 0; transform: translateY(8px); }
-  to { opacity: 1; transform: translateY(0); }
+@keyframes appear {
+  from { opacity: 0; transform: translateY(6px); }
+  to   { opacity: 1; transform: translateY(0); }
 }
 
-/* ── SECTION HEADERS ── */
-.section-header {
-  margin-bottom: 36px;
-}
-
-.section-eyebrow {
-  font-size: 11px;
-  font-weight: 600;
+/* ── SECTION HEADER ── */
+.sec-eyebrow {
+  font-family: 'Fira Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 0.2em;
   text-transform: uppercase;
-  letter-spacing: 0.15em;
-  color: var(--accent);
-  margin-bottom: 10px;
+  color: var(--red);
+  margin-bottom: 12px;
 }
 
-.section-title {
-  font-family: 'DM Serif Display', serif;
-  font-size: 34px;
-  color: var(--text);
-  line-height: 1.15;
+.sec-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 40px;
+  font-weight: 900;
+  line-height: 1.1;
+  color: var(--ink);
+  margin-bottom: 8px;
   letter-spacing: -0.5px;
 }
 
-.section-title em {
-  font-style: italic;
-  color: var(--accent);
+.sec-title em { font-style: italic; color: var(--red); }
+
+.sec-intro {
+  font-size: 15px;
+  color: var(--muted);
+  max-width: 580px;
+  line-height: 1.7;
+  margin-bottom: 36px;
+  border-left: 3px solid var(--border);
+  padding-left: 16px;
 }
 
-.section-intro {
+/* ── DIVIDER ── */
+.divider {
+  height: 1px;
+  background: var(--border);
+  margin: 32px 0;
+}
+
+/* ── BLOCK LABEL ── */
+.block-label {
+  font-family: 'Fira Mono', monospace;
+  font-size: 10px;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.18em;
+  color: var(--dim);
+  margin-bottom: 16px;
+}
+
+/* ── INFO CARDS ── */
+.info-card {
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  padding: 20px 22px;
+  margin-bottom: 12px;
+  border-left: 3px solid var(--border);
+}
+
+.info-card.red { border-left-color: var(--red); background: var(--red-light); }
+.info-card.blue { border-left-color: var(--blue); background: var(--blue-light); }
+.info-card.green { border-left-color: var(--green); background: var(--green-light); }
+.info-card.gold { border-left-color: var(--gold); background: var(--gold-light); }
+
+.card-title {
+  font-family: 'Playfair Display', serif;
   font-size: 15px;
-  color: var(--text-muted);
-  margin-top: 12px;
-  max-width: 600px;
+  font-weight: 700;
+  color: var(--ink);
+  margin-bottom: 8px;
+}
+
+.card-body {
+  font-size: 13px;
+  color: var(--muted);
   line-height: 1.7;
 }
 
-/* ── CARDS ── */
-.card {
-  background: var(--card-bg);
-  border: 1px solid var(--border);
-  border-radius: 12px;
-  padding: 22px 24px;
-  transition: all 0.2s;
-}
+.card-body strong { color: var(--ink); font-weight: 700; }
 
-.card:hover { background: var(--card-hover); border-color: rgba(255,255,255,0.1); }
+/* ── GRID ── */
+.grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 12px; }
 
-.card-grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
-.card-grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 14px; }
+/* ── STAT GRID ── */
+.stat-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-bottom: 28px; }
 
-/* ── STAT CARDS ── */
-.stat-strip {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 14px;
-  margin-bottom: 32px;
-}
-
-.stat-card {
-  background: var(--accent-dim);
-  border: 1px solid var(--border-accent);
-  border-radius: 12px;
-  padding: 20px 22px;
+.stat-box {
+  background: var(--ink);
+  color: var(--paper);
+  border-radius: 4px;
+  padding: 18px 16px;
   text-align: center;
 }
 
 .stat-num {
-  font-family: 'DM Serif Display', serif;
-  font-size: 32px;
-  color: var(--accent);
+  font-family: 'Playfair Display', serif;
+  font-size: 30px;
+  font-weight: 900;
+  color: #C0392B;
   line-height: 1;
 }
 
 .stat-label {
-  font-size: 12px;
-  color: var(--text-muted);
+  font-size: 11px;
+  color: rgba(245,240,232,0.55);
   margin-top: 6px;
   line-height: 1.4;
 }
 
-/* ── HIGHLIGHT BOXES ── */
-.highlight {
-  border-left: 2px solid var(--accent);
-  background: var(--accent-dim);
-  border-radius: 0 8px 8px 0;
-  padding: 14px 18px;
-  font-size: 14px;
-  color: var(--text-muted);
-  line-height: 1.6;
-  margin-bottom: 12px;
-}
-
-.highlight.warm { border-color: var(--accent-warm); background: rgba(255,107,53,0.08); }
-.highlight.green { border-color: var(--green); background: rgba(0,212,160,0.08); }
-.highlight.amber { border-color: var(--amber); background: rgba(255,184,48,0.08); }
-
 /* ── STEPS ── */
-.steps { display: flex; flex-direction: column; gap: 0; }
+.step-list { display: flex; flex-direction: column; gap: 0; }
 
-.step {
+.step-item {
   display: flex;
-  gap: 20px;
+  gap: 18px;
   position: relative;
   padding-bottom: 28px;
 }
 
-.step:last-child { padding-bottom: 0; }
+.step-item:last-child { padding-bottom: 0; }
 
 .step-left { display: flex; flex-direction: column; align-items: center; }
 
-.step-num {
-  width: 34px; height: 34px;
+.step-circle {
+  width: 36px; height: 36px;
   border-radius: 50%;
-  background: var(--accent-dim);
-  border: 1px solid var(--border-accent);
+  background: var(--ink);
+  color: var(--paper);
   display: flex; align-items: center; justify-content: center;
-  font-size: 13px;
-  font-weight: 600;
-  color: var(--accent);
+  font-family: 'Playfair Display', serif;
+  font-size: 16px;
+  font-weight: 700;
   flex-shrink: 0;
-  z-index: 1;
 }
 
 .step-line {
   width: 1px;
   flex: 1;
   background: var(--border);
-  margin-top: 6px;
+  margin-top: 8px;
 }
 
-.step:last-child .step-line { display: none; }
+.step-item:last-child .step-line { display: none; }
 
 .step-body { padding-top: 6px; flex: 1; }
 
 .step-title {
-  font-size: 15px;
-  font-weight: 600;
-  color: var(--text);
-  margin-bottom: 6px;
+  font-family: 'Playfair Display', serif;
+  font-size: 17px;
+  font-weight: 700;
+  color: var(--ink);
+  margin-bottom: 8px;
 }
 
-.step-desc {
+.step-body p {
   font-size: 13px;
-  color: var(--text-muted);
-  line-height: 1.65;
+  color: var(--muted);
+  line-height: 1.7;
+  margin-bottom: 10px;
 }
 
-/* ── SOLUTION TABS ── */
-.sol-tabs {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
-  margin-bottom: 20px;
-}
-
-.sol-tab {
-  font-size: 12px;
-  font-family: 'DM Sans', sans-serif;
-  font-weight: 500;
-  padding: 6px 14px;
-  border-radius: 999px;
-  border: 1px solid var(--border);
-  background: transparent;
-  color: var(--text-muted);
-  cursor: pointer;
-  transition: all 0.15s;
-}
-
-.sol-tab:hover { color: var(--text); border-color: rgba(255,255,255,0.15); }
-.sol-tab.active { background: var(--accent); color: var(--navy); border-color: var(--accent); font-weight: 600; }
-
-.sol-pane { display: none; }
-.sol-pane.active { display: block; animation: fadeIn 0.15s ease; }
-
-/* ── SOL CARD ── */
-.sol-card {
-  background: var(--card-bg);
-  border: 1px solid var(--border);
-  border-radius: 14px;
-  overflow: hidden;
-}
-
-.sol-card-header {
-  display: flex;
-  align-items: center;
-  gap: 14px;
-  padding: 20px 24px;
-  border-bottom: 1px solid var(--border);
-  background: rgba(255,255,255,0.02);
-}
-
-.sol-icon {
-  width: 42px; height: 42px;
-  border-radius: 10px;
-  display: flex; align-items: center; justify-content: center;
-  font-size: 20px;
-  flex-shrink: 0;
-}
-
-.sol-card-title { font-size: 16px; font-weight: 600; color: var(--text); }
-.sol-card-sub { font-size: 12px; color: var(--text-dim); margin-top: 2px; }
-
-.sol-card-body { padding: 20px 24px; }
-
-.sol-angle {
-  font-size: 13px;
-  color: var(--accent);
-  font-style: italic;
-  margin-bottom: 16px;
-  line-height: 1.5;
-  padding: 10px 14px;
-  background: var(--accent-dim);
-  border-radius: 8px;
-}
-
-.bullet-list { list-style: none; display: flex; flex-direction: column; gap: 8px; }
+/* ── BULLET LISTS ── */
+.bullet-list { list-style: none; display: flex; flex-direction: column; gap: 7px; }
 
 .bullet-list li {
   display: flex;
   align-items: flex-start;
   gap: 10px;
   font-size: 13px;
-  color: var(--text-muted);
-  line-height: 1.55;
+  color: var(--muted);
+  line-height: 1.6;
 }
 
 .bullet-list li::before {
-  content: "→";
-  color: var(--accent);
+  content: "—";
+  color: var(--red);
   flex-shrink: 0;
+  font-weight: 700;
   margin-top: 1px;
-  font-size: 12px;
 }
 
-/* ── QUESTIONS ── */
-.question-block {
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-}
+.bullet-list li strong { color: var(--ink); font-weight: 700; }
 
-.question-item {
-  background: var(--card-bg);
+/* ── OBJECTION CARDS ── */
+.objection {
   border: 1px solid var(--border);
-  border-radius: 10px;
+  border-radius: 4px;
+  overflow: hidden;
+  margin-bottom: 14px;
+  background: white;
+}
+
+.obj-q {
+  background: var(--paper2);
+  padding: 12px 18px;
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--ink);
+  font-family: 'Playfair Display', serif;
+}
+
+.obj-tag {
+  font-family: 'Fira Mono', monospace;
+  font-size: 9px;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  background: var(--red);
+  color: white;
+  padding: 2px 7px;
+  border-radius: 2px;
+  flex-shrink: 0;
+}
+
+.obj-a {
+  padding: 14px 18px;
+  font-size: 13px;
+  color: var(--muted);
+  line-height: 1.7;
+}
+
+.obj-a strong { color: var(--ink); font-weight: 700; }
+
+.obj-tip {
+  margin-top: 10px;
+  padding: 8px 12px;
+  background: var(--gold-light);
+  border: 1px solid var(--gold-border);
+  border-radius: 3px;
+  font-size: 11px;
+  color: var(--gold);
+  font-family: 'Fira Mono', monospace;
+}
+
+/* ── PHRASE CARDS ── */
+.phrase {
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  padding: 16px 20px 16px 48px;
+  position: relative;
+  font-size: 14px;
+  color: var(--muted);
+  line-height: 1.7;
+  font-style: italic;
+  margin-bottom: 10px;
+}
+
+.phrase::before {
+  content: "\201C";
+  position: absolute;
+  left: 14px; top: 8px;
+  font-family: 'Playfair Display', serif;
+  font-size: 44px;
+  color: var(--red);
+  opacity: 0.25;
+  line-height: 1;
+}
+
+.phrase-tag {
+  font-family: 'Fira Mono', monospace;
+  font-size: 9px;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--dim);
+  margin-bottom: 6px;
+}
+
+/* ── SECTOR TABLE ── */
+.sector-table {
+  width: 100%;
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.sector-table table { width: 100%; border-collapse: collapse; }
+
+.sector-table th {
+  font-family: 'Fira Mono', monospace;
+  font-size: 10px;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--border);
+  text-align: left;
+  color: var(--dim);
+  background: var(--paper2);
+}
+
+.sector-table td {
+  padding: 11px 16px;
+  font-size: 12px;
+  border-bottom: 1px solid var(--border);
+  color: var(--muted);
+  vertical-align: top;
+}
+
+.sector-table tr:last-child td { border-bottom: none; }
+.sector-table tr:hover { background: var(--paper); }
+.sector-table td:first-child { font-weight: 700; color: var(--ink); }
+
+.pill {
+  display: inline-block;
+  font-size: 10px;
+  padding: 1px 7px;
+  border-radius: 2px;
+  margin: 1px 2px 1px 0;
+  background: var(--blue-light);
+  color: var(--blue);
+  border: 1px solid var(--blue-border);
+  font-family: 'Fira Mono', monospace;
+}
+
+/* ── KPI GRID ── */
+.kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+}
+
+.kpi-card {
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  padding: 16px 18px;
+}
+
+.kpi-label {
+  font-family: 'Fira Mono', monospace;
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--dim);
+  margin-bottom: 6px;
+}
+
+.kpi-value {
+  font-family: 'Playfair Display', serif;
+  font-size: 26px;
+  font-weight: 700;
+  color: var(--ink);
+  line-height: 1;
+  margin-bottom: 4px;
+}
+
+.kpi-desc { font-size: 11px; color: var(--muted); line-height: 1.5; }
+
+/* ── QUESTION ITEMS ── */
+.question-item {
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: 4px;
   padding: 14px 18px;
   display: flex;
   gap: 14px;
   align-items: flex-start;
+  margin-bottom: 8px;
 }
 
-.question-tag {
-  font-size: 10px;
-  font-weight: 600;
+.q-tag {
+  font-family: 'Fira Mono', monospace;
+  font-size: 9px;
   text-transform: uppercase;
   letter-spacing: 0.1em;
-  color: var(--accent);
-  background: var(--accent-dim);
-  border: 1px solid var(--border-accent);
-  border-radius: 6px;
-  padding: 3px 8px;
-  white-space: nowrap;
+  color: var(--blue);
+  background: var(--blue-light);
+  border: 1px solid var(--blue-border);
+  padding: 2px 8px;
+  border-radius: 2px;
   flex-shrink: 0;
   margin-top: 2px;
 }
 
-.question-text {
+.q-text {
   font-size: 13px;
-  color: var(--text-muted);
+  color: var(--muted);
   line-height: 1.6;
   font-style: italic;
 }
 
-/* ── OBJECTIONS ── */
-.objection-block { display: flex; flex-direction: column; gap: 14px; }
-
-.objection-item {
-  background: var(--card-bg);
-  border: 1px solid var(--border);
-  border-radius: 12px;
-  overflow: hidden;
-}
-
-.objection-q {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  padding: 14px 18px;
-  background: rgba(255,71,87,0.06);
-  border-bottom: 1px solid rgba(255,71,87,0.15);
-  font-size: 13px;
-  font-weight: 600;
-  color: #FF8A95;
-}
-
-.obj-badge {
-  font-size: 10px;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.1em;
-  background: rgba(255,71,87,0.2);
-  color: var(--red);
+/* ── RULE BOX ── */
+.rule-box {
+  background: var(--ink);
+  color: var(--paper);
+  padding: 20px 24px;
   border-radius: 4px;
-  padding: 2px 7px;
-  flex-shrink: 0;
-}
-
-.objection-a {
-  padding: 14px 18px;
-  font-size: 13px;
-  color: var(--text-muted);
-  line-height: 1.65;
-}
-
-.objection-a strong { color: var(--text); font-weight: 500; }
-
-/* ── PHRASES ── */
-.phrase-block { display: flex; flex-direction: column; gap: 12px; }
-
-.phrase-item {
-  position: relative;
-  background: var(--card-bg);
-  border: 1px solid var(--border);
-  border-radius: 12px;
-  padding: 18px 22px 18px 56px;
-  font-size: 14px;
-  color: var(--text-muted);
-  line-height: 1.7;
-  font-style: italic;
-}
-
-.phrase-item::before {
-  content: "\201C";
-  position: absolute;
-  left: 18px;
-  top: 12px;
-  font-family: 'DM Serif Display', serif;
-  font-size: 40px;
-  color: var(--accent);
-  opacity: 0.4;
-  line-height: 1;
-}
-
-/* ── CROSS SELL TABLE ── */
-.cross-table { width: 100%; border-collapse: collapse; }
-
-.cross-table th {
-  font-size: 11px;
-  font-weight: 600;
-  text-transform: uppercase;
-  letter-spacing: 0.1em;
-  color: var(--text-dim);
-  text-align: left;
-  padding: 10px 14px;
-  border-bottom: 1px solid var(--border);
-}
-
-.cross-table td {
-  font-size: 13px;
-  color: var(--text-muted);
-  padding: 11px 14px;
-  border-bottom: 1px solid var(--border);
-  vertical-align: top;
-}
-
-.cross-table tr:last-child td { border-bottom: none; }
-
-.cross-table td:first-child { color: var(--text); font-weight: 500; }
-
-.pill {
-  display: inline-block;
-  font-size: 11px;
-  font-weight: 500;
-  padding: 2px 9px;
-  border-radius: 999px;
-  margin: 2px 2px 2px 0;
-  background: var(--accent-dim);
-  color: var(--accent);
-  border: 1px solid var(--border-accent);
-}
-
-/* ── AVANTAGES ── */
-.avantage-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
-
-.avantage-card {
-  background: var(--card-bg);
-  border: 1px solid var(--border);
-  border-radius: 12px;
-  padding: 20px 22px;
-}
-
-.avantage-icon {
-  font-size: 24px;
-  margin-bottom: 10px;
-}
-
-.avantage-title {
-  font-size: 14px;
-  font-weight: 600;
-  color: var(--text);
-  margin-bottom: 6px;
-}
-
-.avantage-desc {
-  font-size: 13px;
-  color: var(--text-muted);
-  line-height: 1.6;
-}
-
-/* ── CATALOGUE ── */
-.catalogue-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
-
-.cat-card {
-  background: var(--card-bg);
-  border: 1px solid var(--border);
-  border-radius: 12px;
-  padding: 16px 20px;
-  transition: all 0.2s;
-}
-
-.cat-card:hover { background: var(--card-hover); transform: translateY(-1px); }
-
-.cat-header {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  margin-bottom: 10px;
-}
-
-.cat-ico {
-  width: 32px; height: 32px;
-  border-radius: 8px;
-  display: flex; align-items: center; justify-content: center;
-  font-size: 16px;
-  flex-shrink: 0;
-}
-
-.cat-name {
-  font-size: 13px;
-  font-weight: 600;
-  color: var(--text);
-}
-
-.cat-items {
-  list-style: none;
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-}
-
-.cat-items li {
-  font-size: 12px;
-  color: var(--text-dim);
-  display: flex;
-  align-items: flex-start;
-  gap: 6px;
-}
-
-.cat-items li::before { content: "·"; color: var(--accent); flex-shrink: 0; }
-
-/* ── DIVIDER ── */
-.divider {
-  height: 1px;
-  background: var(--border);
-  margin: 28px 0;
-}
-
-/* ── LABEL ── */
-.block-label {
-  font-size: 11px;
-  font-weight: 600;
-  text-transform: uppercase;
-  letter-spacing: 0.12em;
-  color: var(--text-dim);
   margin-bottom: 14px;
 }
 
-/* ── MOBILE TOGGLE ── */
-.mobile-toggle {
-  display: none;
-  position: fixed;
-  top: 14px; left: 14px;
-  z-index: 200;
-  background: var(--navy-mid);
-  border: 1px solid var(--border);
-  border-radius: 8px;
-  width: 38px; height: 38px;
-  align-items: center; justify-content: center;
-  cursor: pointer;
-  font-size: 18px;
-  color: var(--text-muted);
+.rule-num {
+  font-family: 'Playfair Display', serif;
+  font-size: 32px;
+  font-weight: 900;
+  color: var(--red);
+  line-height: 1;
+  margin-bottom: 4px;
 }
 
-@media (max-width: 780px) {
-  .mobile-toggle { display: flex; }
-  .sidebar { position: fixed; left: -260px; top: 0; z-index: 100; transition: left 0.25s; }
-  .sidebar.open { left: 0; box-shadow: 4px 0 20px rgba(0,0,0,0.4); }
-  .section { padding: 28px 20px; }
-  .stat-strip, .card-grid-2, .card-grid-3, .avantage-grid, .catalogue-grid { grid-template-columns: 1fr; }
+.rule-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 16px;
+  font-weight: 700;
+  margin-bottom: 8px;
+}
+
+.rule-body { font-size: 12px; color: rgba(245,240,232,0.65); line-height: 1.7; }
+
+/* ── TIMELINE ── */
+.timeline { position: relative; padding-left: 28px; }
+.timeline::before {
+  content: '';
+  position: absolute;
+  left: 6px; top: 0; bottom: 0;
+  width: 1px;
+  background: var(--border);
+}
+
+.tl-item {
+  position: relative;
+  margin-bottom: 20px;
+}
+
+.tl-item::before {
+  content: '';
+  position: absolute;
+  left: -26px;
+  top: 6px;
+  width: 10px; height: 10px;
+  border-radius: 50%;
+  background: var(--red);
+  border: 2px solid var(--paper);
+  box-shadow: 0 0 0 1px var(--red);
+}
+
+.tl-date {
+  font-family: 'Fira Mono', monospace;
+  font-size: 10px;
+  color: var(--dim);
+  margin-bottom: 3px;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+}
+
+.tl-title { font-size: 13px; font-weight: 700; color: var(--ink); margin-bottom: 4px; }
+.tl-body { font-size: 12px; color: var(--muted); line-height: 1.6; }
+
+/* ── COMPETITOR TABLE ── */
+.comp-table {
+  width: 100%;
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.comp-table table { width: 100%; border-collapse: collapse; }
+.comp-table th {
+  font-family: 'Fira Mono', monospace;
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  padding: 12px 14px;
+  border-bottom: 1px solid var(--border);
+  text-align: left;
+  color: var(--dim);
+  background: var(--paper2);
+}
+
+.comp-table td {
+  padding: 10px 14px;
+  font-size: 12px;
+  border-bottom: 1px solid var(--border);
+  color: var(--muted);
+  vertical-align: top;
+}
+
+.comp-table tr:last-child td { border-bottom: none; }
+.comp-table td:first-child { font-weight: 700; color: var(--ink); }
+.win { color: var(--green); font-weight: 700; }
+.lose { color: var(--red); }
+
+/* ── MOBILE ── */
+.mobile-btn {
+  display: none;
+  position: fixed;
+  bottom: 20px; right: 20px;
+  z-index: 200;
+  background: var(--red);
+  color: white;
+  border: none;
+  border-radius: 50%;
+  width: 48px; height: 48px;
+  font-size: 20px;
+  cursor: pointer;
+  box-shadow: 0 4px 16px rgba(0,0,0,0.3);
+}
+
+@media (max-width: 768px) {
+  .mobile-btn { display: flex; align-items: center; justify-content: center; }
+  .sidebar { position: fixed; left: -280px; top: 0; z-index: 100; transition: left 0.25s; }
+  .sidebar.open { left: 0; box-shadow: 4px 0 24px rgba(0,0,0,0.5); }
+  .section { padding: 32px 20px 60px; }
+  .grid-2, .grid-3, .stat-grid, .kpi-grid { grid-template-columns: 1fr; }
 }
 </style>
 </head>
 <body>
 
-<button class="mobile-toggle" onclick="toggleSidebar()" title="Menu">☰</button>
+<button class="mobile-btn" onclick="document.getElementById('sidebar').classList.toggle('open')">☰</button>
 
 <div class="app">
 
 <!-- SIDEBAR -->
 <aside class="sidebar" id="sidebar">
-  <div class="sidebar-logo">
-    <div class="company">Groupe DL</div>
-    <div class="tagline">Guide de vente terrain · 2025</div>
+  <div class="sidebar-header">
+    <div class="sidebar-logo">Groupe DL</div>
+    <div class="sidebar-sub">Manuel du représentant · 2025</div>
   </div>
-
   <nav class="sidebar-nav">
-    <div class="nav-section-label">Vue d'ensemble</div>
-    <div class="nav-item active" onclick="show('marche')"><div class="nav-dot"></div> Contexte marché</div>
-    <div class="nav-item" onclick="show('catalogue')"><div class="nav-dot"></div> Catalogue complet</div>
-    <div class="nav-item" onclick="show('avantages')"><div class="nav-dot"></div> Avantages concurrentiels</div>
+    <div class="nav-section">Fondations</div>
+    <div class="nav-item active" onclick="show('entreprise')"><span class="nav-num">01</span>L'entreprise par coeur</div>
+    <div class="nav-item" onclick="show('marche')"><span class="nav-num">02</span>Le marché et le contexte</div>
+    <div class="nav-item" onclick="show('offre')"><span class="nav-num">03</span>Maîtriser l'offre complète</div>
+    <div class="nav-item" onclick="show('partenaires')"><span class="nav-num">04</span>Partenaires et marques</div>
 
-    <div class="nav-section-label" style="margin-top:12px">Vente terrain</div>
-    <div class="nav-item" onclick="show('processus')"><div class="nav-dot"></div> Processus de vente</div>
-    <div class="nav-item" onclick="show('solutions')"><div class="nav-dot"></div> Arguments par solution</div>
-    <div class="nav-item" onclick="show('decouverte')"><div class="nav-dot"></div> Questions de découverte</div>
-    <div class="nav-item" onclick="show('objections')"><div class="nav-dot"></div> Gérer les objections</div>
-    <div class="nav-item" onclick="show('phrases')"><div class="nav-dot"></div> Phrases d'accroche</div>
-    <div class="nav-item" onclick="show('crosssell')"><div class="nav-dot"></div> Ventes croisées</div>
+    <div class="nav-section">Vente terrain</div>
+    <div class="nav-item" onclick="show('prospect')"><span class="nav-num">05</span>Identifier le bon prospect</div>
+    <div class="nav-item" onclick="show('processus')"><span class="nav-num">06</span>Processus de vente complet</div>
+    <div class="nav-item" onclick="show('decouverte')"><span class="nav-num">07</span>Questions de découverte</div>
+    <div class="nav-item" onclick="show('objections')"><span class="nav-num">08</span>Gérer toutes les objections</div>
+    <div class="nav-item" onclick="show('phrases')"><span class="nav-num">09</span>Phrases d'accroche terrain</div>
+
+    <div class="nav-section">Expertise avancée</div>
+    <div class="nav-item" onclick="show('secteurs')"><span class="nav-num">10</span>Connaître chaque secteur</div>
+    <div class="nav-item" onclick="show('cybersec')"><span class="nav-num">11</span>Arguments cybersécurité</div>
+    <div class="nav-item" onclick="show('crosssell')"><span class="nav-num">12</span>Ventes croisées</div>
+    <div class="nav-item" onclick="show('concurrents')"><span class="nav-num">13</span>Connaître les concurrents</div>
+
+    <div class="nav-section">Performance</div>
+    <div class="nav-item" onclick="show('kpis')"><span class="nav-num">14</span>KPIs et métriques clés</div>
+    <div class="nav-item" onclick="show('mindset')"><span class="nav-num">15</span>Mindset du top représentant</div>
+    <div class="nav-item" onclick="show('regles')"><span class="nav-num">16</span>Les 10 règles d'or</div>
   </nav>
-
   <div class="sidebar-footer">
-    ventes@groupedl.ca<br>support@groupedl.ca<br>
-    <a href="https://www.groupedl.ca" target="_blank">groupedl.ca</a><br>
-    Lun–Ven · 8h–12h · 13h–17h
+    ventes@groupedl.ca<br>
+    support@groupedl.ca<br>
+    groupedl.ca · 1988–2025
   </div>
 </aside>
 
 <!-- MAIN -->
 <main class="main">
 
-  <!-- ════ MARCHÉ ════ -->
-  <div class="section active" id="sec-marche">
-    <div class="section-header">
-      <div class="section-eyebrow">Contexte marché</div>
-      <div class="section-title">Pourquoi <em>maintenant</em> est le bon moment</div>
-      <div class="section-intro">Le marché des PME québécoises en TI est en forte croissance. Comprendre ce contexte te permet d'arriver en consultant stratégique, pas en vendeur.</div>
-    </div>
+<!-- ══════════════════════════════════════════════ -->
+<!-- 01. L'ENTREPRISE -->
+<!-- ══════════════════════════════════════════════ -->
+<div class="section active" id="sec-entreprise">
+  <div class="sec-eyebrow">01 — Fondations</div>
+  <div class="sec-title">L'entreprise<br><em>par coeur</em></div>
+  <div class="sec-intro">Avant de vendre quoi que ce soit, tu dois connaître Groupe DL mieux que le client ne connaît son propre fournisseur TI actuel. La confiance se bâtit d'abord sur la crédibilité.</div>
 
-    <div class="stat-strip">
-      <div class="stat-card">
-        <div class="stat-num">230K+</div>
-        <div class="stat-label">PME au Québec — 99,7 % du tissu industriel provincial</div>
-      </div>
-      <div class="stat-card">
-        <div class="stat-num">13,4%</div>
-        <div class="stat-label">Croissance annuelle mondiale du marché MSP jusqu'en 2030</div>
-      </div>
-      <div class="stat-card">
-        <div class="stat-num">40%</div>
-        <div class="stat-label">Des propriétaires de PME QC prévoient céder leur entreprise d'ici 2027</div>
-      </div>
-    </div>
+  <div class="block-label">Histoire et ADN</div>
+  <div class="info-card blue">
+    <div class="card-title">Fondée en 1988 par Denis Langevin à Maniwaki</div>
+    <div class="card-body">Démarrée dans un sous-sol avec le soutien de son père et de son épouse, l'entreprise s'est bâtie sur <strong>une seule obsession : le service à la clientèle</strong>. Pas de capital de risque, pas de rachat. Une croissance organique, planifiée, "bâtie autour de la confiance". Denis Langevin dit de lui-même : <em>instinct</em>. Il sait saisir les opportunités — et cette culture d'agilité est ancrée dans toute l'organisation.</div>
+  </div>
 
-    <div class="block-label">Points chauds du marché</div>
-    <div class="highlight">
-      <strong style="color:var(--text)">Opportunité régionale directe :</strong> Les PME de l'Outaouais et des Laurentides ont moins accès aux grandes firmes TI de Montréal. Groupe DL comble ce vide avec une présence locale, un temps de réponse sur place et une relation humaine que les grandes firmes ne peuvent pas offrir.
-    </div>
-    <div class="highlight warm">
-      <strong style="color:var(--text)">Vague de transitions :</strong> Des milliers de propriétaires baby-boomers cèdent leur entreprise — les nouveaux propriétaires veulent moderniser les infrastructures TI dès leur arrivée. C'est une porte d'entrée idéale.
-    </div>
-    <div class="highlight green">
-      <strong style="color:var(--text)">Télétravail permanent :</strong> La normalisation du travail hybride crée des besoins en cloud, téléphonie IP, vidéoconférence et sécurité dans des PME qui n'y avaient jamais pensé auparavant.
-    </div>
-    <div class="highlight amber">
-      <strong style="color:var(--text)">Menace cyber en hausse :</strong> Les PME représentent la majorité des victimes de ransomware — précisément parce qu'elles sont moins bien protégées. Chaque PME sans protection solide est un prospect actif.
+  <div class="info-card green">
+    <div class="card-title">Aujourd'hui : le MSP régional de référence</div>
+    <div class="card-body">
+      <strong>~60 employés · 8 bureaux à travers le Québec :</strong><br>
+      Maniwaki (siège social) · Gatineau (1996) · Mont-Laurier (2004) · Val-d'Or (2015) · Mont-Tremblant (2016) · Montréal/Laval (2017/2021) · Ottawa (2021)<br><br>
+      <strong>Mission :</strong> Assurer à la clientèle l'accès à une technologie de pointe à des coûts très concurrentiels, et en assurer le maintien constant.<br><br>
+      <strong>Distinction unique :</strong> La plus vieille et la plus importante entreprise de services TI spécialisés couvrant l'Outaouais et les Laurentides. 37 ans de présence régionale — ça ne s'improvise pas.
     </div>
   </div>
 
-  <!-- ════ CATALOGUE ════ -->
-  <div class="section" id="sec-catalogue">
-    <div class="section-header">
-      <div class="section-eyebrow">Catalogue</div>
-      <div class="section-title">L'offre <em>complète</em> de Groupe DL</div>
-      <div class="section-intro">12 solutions couvrant tout le spectre TI d'une PME — du matériel à la cybersécurité, en passant par le cloud et les communications.</div>
-    </div>
-
-    <div class="catalogue-grid">
-      <div class="cat-card">
-        <div class="cat-header">
-          <div class="cat-ico" style="background:rgba(0,212,160,0.12)">🛡️</div>
-          <div class="cat-name">Sécurité informatique</div>
-        </div>
-        <ul class="cat-items">
-          <li>Pare-feu (surveillance 24/7 des flux de données)</li>
-          <li>Évaluation de posture de sécurité</li>
-          <li>Tests d'intrusion (simulation d'attaques réelles)</li>
-        </ul>
-      </div>
-
-      <div class="cat-card">
-        <div class="cat-header">
-          <div class="cat-ico" style="background:rgba(0,194,255,0.12)">☁️</div>
-          <div class="cat-name">Infonuagique</div>
-        </div>
-        <ul class="cat-items">
-          <li>Cloud public (paiement à l'utilisation)</li>
-          <li>Cloud privé (données sensibles, conformité)</li>
-          <li>Serveurs dédiés (ressources exclusives)</li>
-          <li>Hébergement de données sécurisé</li>
-        </ul>
-      </div>
-
-      <div class="cat-card">
-        <div class="cat-header">
-          <div class="cat-ico" style="background:rgba(255,184,48,0.12)">🖥️</div>
-          <div class="cat-name">Infrastructure</div>
-        </div>
-        <ul class="cat-items">
-          <li>Serveurs performants et évolutifs</li>
-          <li>Solutions de stockage (SAN/NAS)</li>
-          <li>Hébergement de données en centre de ressources</li>
-        </ul>
-      </div>
-
-      <div class="cat-card">
-        <div class="cat-header">
-          <div class="cat-ico" style="background:rgba(0,212,160,0.12)">💾</div>
-          <div class="cat-name">Sauvegarde & réplication</div>
-        </div>
-        <ul class="cat-items">
-          <li>Sauvegarde automatisée (locale + cloud)</li>
-          <li>Réplication en temps réel sur sites distincts</li>
-          <li>Reprise après sinistre rapide</li>
-        </ul>
-      </div>
-
-      <div class="cat-card">
-        <div class="cat-header">
-          <div class="cat-ico" style="background:rgba(255,107,53,0.12)">🎧</div>
-          <div class="cat-name">Centre d'assistance technique</div>
-        </div>
-        <ul class="cat-items">
-          <li>Support technique 24h/24, 7j/7</li>
-          <li>Gestion proactive des infrastructures</li>
-          <li>Solutions personnalisées sur mesure</li>
-          <li>Innovation technologique continue</li>
-        </ul>
-      </div>
-
-      <div class="cat-card">
-        <div class="cat-header">
-          <div class="cat-ico" style="background:rgba(0,194,255,0.12)">🔧</div>
-          <div class="cat-name">Services professionnels</div>
-        </div>
-        <ul class="cat-items">
-          <li>Service à distance (dépannage, formation)</li>
-          <li>Service sur place (installation, réparation)</li>
-          <li>Soutien personnalisé post-service</li>
-          <li>Conseil et consultation stratégique</li>
-        </ul>
-      </div>
-
-      <div class="cat-card">
-        <div class="cat-header">
-          <div class="cat-ico" style="background:rgba(255,184,48,0.12)">🌐</div>
-          <div class="cat-name">Télécommunications</div>
-        </div>
-        <ul class="cat-items">
-          <li>Solutions de gestion de réseau</li>
-          <li>Points d'accès sans fil (WiFi entreprise)</li>
-          <li>Commutateurs (switches) réseau</li>
-          <li>Évaluation et audit réseau gratuit</li>
-        </ul>
-      </div>
-
-      <div class="cat-card">
-        <div class="cat-header">
-          <div class="cat-ico" style="background:rgba(0,212,160,0.12)">📞</div>
-          <div class="cat-name">Téléphonie IP</div>
-        </div>
-        <ul class="cat-items">
-          <li>Solutions hybrides (traditionnel + IP)</li>
-          <li>Solution IP pure (routage intelligent, mobilité)</li>
-          <li>Gestion centralisée du système téléphonique</li>
-          <li>Messagerie vocale et vidéoconférence intégrées</li>
-        </ul>
-      </div>
-
-      <div class="cat-card">
-        <div class="cat-header">
-          <div class="cat-ico" style="background:rgba(0,194,255,0.12)">🎥</div>
-          <div class="cat-name">Vidéo-conférence & interactif</div>
-        </div>
-        <ul class="cat-items">
-          <li>Solutions vidéo haute qualité</li>
-          <li>Solutions audio professionnelles</li>
-          <li>Tableaux interactifs et écrans tactiles</li>
-          <li>Outils de vote et engagement en temps réel</li>
-        </ul>
-      </div>
-
-      <div class="cat-card">
-        <div class="cat-header">
-          <div class="cat-ico" style="background:rgba(255,107,53,0.12)">💻</div>
-          <div class="cat-name">Poste de travail</div>
-        </div>
-        <ul class="cat-items">
-          <li>Ordinateurs de bureau haute performance</li>
-          <li>Portables (puissance + légèreté)</li>
-          <li>Moniteurs haute résolution (HDR)</li>
-          <li>Accessoires ergonomiques</li>
-        </ul>
-      </div>
-
-      <div class="cat-card">
-        <div class="cat-header">
-          <div class="cat-ico" style="background:rgba(255,184,48,0.12)">🖨️</div>
-          <div class="cat-name">Solutions d'impression</div>
-        </div>
-        <ul class="cat-items">
-          <li>Imprimantes performantes (couleurs éclatantes)</li>
-          <li>Consommables de qualité (encre, toners)</li>
-          <li>Accessoires (agrafeuses, perforatrices)</li>
-        </ul>
-      </div>
-
-      <div class="cat-card">
-        <div class="cat-header">
-          <div class="cat-ico" style="background:rgba(0,212,160,0.12)">🔌</div>
-          <div class="cat-name">Câblage & fibre</div>
-        </div>
-        <ul class="cat-items">
-          <li>Installation de câblage réseau (structuré)</li>
-          <li>Réorganisation et optimisation du câblage existant</li>
-          <li>Infrastructure fibre optique</li>
-        </ul>
-      </div>
-    </div>
-
-    <div class="divider"></div>
-
-    <div class="block-label">Services transversaux inclus</div>
-    <div class="highlight green">Ventes d'équipements et logiciels · Livraison rapide · Financement disponible · Rapports de gestion · Évaluation gratuite d'infrastructure · Consultation et accompagnement technologique</div>
+  <div class="info-card gold">
+    <div class="card-title">Reconnaissance officielle — CSA Ministère de la Santé</div>
+    <div class="card-body">Groupe DL est reconnu comme <strong>Centre de Services Autorisé (CSA)</strong> par le ministère de la Santé du Québec. C'est un avantage concurrentiel massif dans le secteur de la santé — cliniques, CLSC, organismes de soins. Utilise cette accréditation dans chaque conversation avec le secteur médical.</div>
   </div>
 
-  <!-- ════ AVANTAGES ════ -->
-  <div class="section" id="sec-avantages">
-    <div class="section-header">
-      <div class="section-eyebrow">Positionnement</div>
-      <div class="section-title">Pourquoi <em>Groupe DL</em> plutôt qu'un autre</div>
-      <div class="section-intro">Ces arguments différenciateurs sont à intégrer naturellement dans chaque conversation, surtout face à un prospect qui évalue plusieurs fournisseurs.</div>
+  <div class="divider"></div>
+
+  <div class="block-label">Ce que tu dois pouvoir dire de mémoire</div>
+  <div class="grid-2">
+    <div class="info-card">
+      <div class="card-title">La phrase de positionnement</div>
+      <div class="card-body">"Groupe DL, c'est le partenaire TI de référence en Outaouais et dans les Laurentides depuis 1988. On est la plus vieille et la plus importante firme TI de la région — 60 employés, 8 bureaux, et on peut être chez vous en moins d'une heure."</div>
     </div>
-
-    <div class="avantage-grid">
-      <div class="avantage-card">
-        <div class="avantage-icon">📍</div>
-        <div class="avantage-title">Présence régionale réelle</div>
-        <div class="avantage-desc">Ancrage Outaouais/Laurentides — intervention sur place possible, temps de réponse local que les grandes firmes montréalaises ne peuvent pas offrir. Le client appelle quelqu'un qui connaît sa région.</div>
-      </div>
-
-      <div class="avantage-card">
-        <div class="avantage-icon">🔄</div>
-        <div class="avantage-title">Offre 360° — un seul partenaire</div>
-        <div class="avantage-desc">Du câble à la cybersécurité, en passant par le cloud, les postes de travail et les téléphones. Moins de fournisseurs = moins de complexity pour le client, et une seule relation de confiance à bâtir.</div>
-      </div>
-
-      <div class="avantage-card">
-        <div class="avantage-icon">💳</div>
-        <div class="avantage-title">Financement disponible</div>
-        <div class="avantage-desc">Transformer le CAPEX en dépense opérationnelle mensuelle prévisible. L'argument du budget limité disparaît quand on peut étaler les coûts. C'est un levier de fermeture puissant.</div>
-      </div>
-
-      <div class="avantage-card">
-        <div class="avantage-icon">⏰</div>
-        <div class="avantage-title">Support 24/7 + service sur place</div>
-        <div class="avantage-desc">Pas juste du support à distance. Quelqu'un peut se déplacer. Cette combinaison — disponibilité totale + présence physique — est rare et très précieuse pour les PME sans département TI interne.</div>
-      </div>
-
-      <div class="avantage-card">
-        <div class="avantage-icon">📊</div>
-        <div class="avantage-title">Rapports de gestion</div>
-        <div class="avantage-desc">Le client voit concrètement ce qui est fait pour lui. La transparence crée la confiance et justifie l'investissement lors des renouvellements. C'est un outil de rétention client puissant.</div>
-      </div>
-
-      <div class="avantage-card">
-        <div class="avantage-icon">🎯</div>
-        <div class="avantage-title">Évaluation gratuite — pied dans la porte</div>
-        <div class="avantage-desc">Proposer un audit TI sans frais positionne immédiatement Groupe DL comme consultant, pas comme vendeur. 9 fois sur 10, l'évaluation révèle une faille ou une inefficacité — ce qui ouvre naturellement la conversation.</div>
-      </div>
+    <div class="info-card">
+      <div class="card-title">La différence en une phrase</div>
+      <div class="card-body">"Les grandes firmes de Montréal vous envoient un technicien la semaine prochaine. Nous, on est à côté de chez vous. Quand ça tombe en panne, vous avez besoin de quelqu'un maintenant — pas dans 5 jours."</div>
     </div>
   </div>
 
-  <!-- ════ PROCESSUS ════ -->
-  <div class="section" id="sec-processus">
-    <div class="section-header">
-      <div class="section-eyebrow">Processus de vente</div>
-      <div class="section-title">Les <em>5 étapes</em> pour fermer</div>
-      <div class="section-intro">Un processus structuré qui fait avancer le prospect à chaque interaction. L'objectif n'est pas de tout fermer en une visite — c'est de ne jamais reculer.</div>
+  <div class="divider"></div>
+
+  <div class="block-label">Valeurs à incarner dans chaque interaction</div>
+  <ul class="bullet-list">
+    <li><strong>Service avant tout.</strong> L'entreprise s'est bâtie là-dessus. Le client doit le sentir à chaque appel, chaque visite, chaque suivi.</li>
+    <li><strong>Partenaire, pas vendeur.</strong> Tu ne vends pas un produit — tu deviens le département TI externalisé du client.</li>
+    <li><strong>Confiance locale.</strong> Denis Langevin invite des représentants de manufacturiers à venir pêcher à Maniwaki. La relation personnelle est dans l'ADN de Groupe DL.</li>
+    <li><strong>Adaptation rapide.</strong> Comme dit le fondateur : "Il faut s'adapter très rapidement aux changements." Connais les tendances, anticipe les besoins.</li>
+    <li><strong>Fierté régionale.</strong> Maniwaki est la maison-mère. Être ancré dans la région, c'est un avantage — pas un inconvénient.</li>
+  </ul>
+</div>
+
+<!-- ══════════════════════════════════════════════ -->
+<!-- 02. LE MARCHÉ -->
+<!-- ══════════════════════════════════════════════ -->
+<div class="section" id="sec-marche">
+  <div class="sec-eyebrow">02 — Fondations</div>
+  <div class="sec-title">Le marché<br><em>et le contexte</em></div>
+  <div class="sec-intro">Un excellent représentant ne vend pas — il éduque. Pour éduquer, il faut maîtriser les tendances qui font que le client a besoin de toi aujourd'hui, pas dans 2 ans.</div>
+
+  <div class="block-label">Statistiques de marché à connaître par coeur</div>
+  <div class="stat-grid">
+    <div class="stat-box"><div class="stat-num">78%</div><div class="stat-label">des entreprises canadiennes ont été victimes d'une cyberattaque réussie</div></div>
+    <div class="stat-box"><div class="stat-num">60%</div><div class="stat-label">des PME au Québec sont les principales victimes de cyberattaques</div></div>
+    <div class="stat-box"><div class="stat-num">71%</div><div class="stat-label">des PME québécoises se disent confiantes… mais seulement 13% ont une posture de sécurité avancée</div></div>
+    <div class="stat-box"><div class="stat-num">59%</div><div class="stat-num" style="font-size:14px;color:rgba(245,240,232,0.6)">des entreprises canadiennes ont été victimes d'un ransomware</div></div>
+    <div class="stat-box"><div class="stat-num">160K$</div><div class="stat-label">CAD — montant moyen des rançons payées au Canada</div></div>
+    <div class="stat-box"><div class="stat-num">+35%</div><div class="stat-label">hausse des attaques ransomware au Canada en 2024 vs 2023</div></div>
+  </div>
+
+  <div class="block-label">Les 5 grandes tendances à utiliser en prospection</div>
+
+  <div class="info-card red">
+    <div class="card-title">1. La cybersécurité n'est plus optionnelle</div>
+    <div class="card-body">Les PME représentent la majorité des cibles parce qu'elles sont moins bien protégées. Un client qui dit "on est trop petits pour être une cible" est précisément le client le plus vulnérable. <strong>95% des incidents commencent par du hameçonnage.</strong> Un seul clic d'un employé peut coûter 160 000 $ en rançon.</div>
+  </div>
+
+  <div class="info-card blue">
+    <div class="card-title">2. Le télétravail hybride est permanent</div>
+    <div class="card-body">Après la pandémie, les équipes ne sont plus toutes au bureau. Ça crée des besoins en <strong>cloud sécurisé, VPN robuste, téléphonie IP, vidéoconférence fiable, et accès à distance sécurisé</strong>. Toutes ces solutions, Groupe DL les offre.</div>
+  </div>
+
+  <div class="info-card green">
+    <div class="card-title">3. La vague de transferts d'entreprises</div>
+    <div class="card-body">Des milliers de propriétaires baby-boomers cèdent leur PME d'ici 2027. Les nouveaux propriétaires arrivent avec une vision de modernisation — <strong>c'est le meilleur moment pour proposer une révision complète de l'infrastructure TI.</strong> Suivre les nouvelles de cession dans la région.</div>
+  </div>
+
+  <div class="info-card gold">
+    <div class="card-title">4. Le cloud remplace le matériel physique</div>
+    <div class="card-body">Comme dit Denis Langevin lui-même : "La tendance sera de vendre moins de quincaillerie et plus de service infonuagique." Le CAPEX se transforme en OPEX mensuel prévisible. <strong>C'est bon pour le client, et c'est excellent pour les revenus récurrents de Groupe DL.</strong></div>
+  </div>
+
+  <div class="info-card">
+    <div class="card-title">5. Le cycle de renouvellement du matériel</div>
+    <div class="card-body">Les ordinateurs achetés pendant la pandémie (2020-2021) arrivent en fin de vie en 2025-2026. <strong>Un parc informatique de 3-5 ans = une opportunité de renouvellement complète.</strong> Demande toujours l'âge moyen des postes de travail chez le prospect.</div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════ -->
+<!-- 03. L'OFFRE -->
+<!-- ══════════════════════════════════════════════ -->
+<div class="section" id="sec-offre">
+  <div class="sec-eyebrow">03 — Fondations</div>
+  <div class="sec-title">Maîtriser<br><em>l'offre complète</em></div>
+  <div class="sec-intro">Connaître les 12 solutions, leur angle de vente, et surtout — savoir quelle solution résout quel problème. Le client n'achète pas une technologie, il achète une solution à sa douleur.</div>
+
+  <div class="block-label">Les 12 solutions — angle de vente en une phrase</div>
+
+  <div class="sector-table">
+    <table>
+      <thead>
+        <tr>
+          <th>Solution</th>
+          <th>Ce que tu vends vraiment</th>
+          <th>Douleur visée</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Sécurité informatique</td>
+          <td>Tranquillité d'esprit. La certitude de ne pas perdre tout en un clic.</td>
+          <td>Peur du ransomware, brèche de données, non-conformité</td>
+        </tr>
+        <tr>
+          <td>Infonuagique</td>
+          <td>Liberté opérationnelle. Accès de partout, paiement au réel.</td>
+          <td>Serveurs vieillissants, coûts CAPEX, rigidité</td>
+        </tr>
+        <tr>
+          <td>Infrastructure</td>
+          <td>La fondation solide. Tout repose là-dessus.</td>
+          <td>Panne imprévue, croissance mal planifiée</td>
+        </tr>
+        <tr>
+          <td>Sauvegarde & réplication</td>
+          <td>L'assurance-vie des données. La seule vraie sécurité.</td>
+          <td>Perte de données, pas de plan de relève</td>
+        </tr>
+        <tr>
+          <td>Centre d'assistance 24/7</td>
+          <td>Ton département TI sans les charges sociales.</td>
+          <td>Pas de ressource TI interne, pannes mal gérées</td>
+        </tr>
+        <tr>
+          <td>Services professionnels</td>
+          <td>On vient chez toi. On règle ça.</td>
+          <td>Manque d'expertise interne, problèmes complexes</td>
+        </tr>
+        <tr>
+          <td>Télécommunications</td>
+          <td>Un réseau qui ne tombe pas. La productivité qui suit.</td>
+          <td>WiFi mort, réseau lent, zones mortes</td>
+        </tr>
+        <tr>
+          <td>Téléphonie IP</td>
+          <td>Économies réelles. Communications modernes.</td>
+          <td>Lignes traditionnelles coûteuses, manque de mobilité</td>
+        </tr>
+        <tr>
+          <td>Vidéo-conférence</td>
+          <td>Des réunions qui marchent vraiment. Image pro.</td>
+          <td>Télétravail défaillant, mauvaise qualité audio/vidéo</td>
+        </tr>
+        <tr>
+          <td>Poste de travail</td>
+          <td>Des outils à la hauteur des gens qui les utilisent.</td>
+          <td>Machines lentes, perte de productivité, inconfort</td>
+        </tr>
+        <tr>
+          <td>Solutions d'impression</td>
+          <td>Un seul fournisseur. Aucun problème à gérer.</td>
+          <td>Pannes d'imprimantes, consommables chers</td>
+        </tr>
+        <tr>
+          <td>Câblage & fibre</td>
+          <td>La fondation physique. Sans ça, rien d'autre ne fonctionne bien.</td>
+          <td>Réseau chaotique, câblage mal documenté</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="divider"></div>
+
+  <div class="block-label">Règle d'or de présentation de l'offre</div>
+  <div class="info-card red">
+    <div class="card-title">Ne jamais commencer par la technologie — commencer par la douleur</div>
+    <div class="card-body">
+      <strong>Mauvais :</strong> "On offre des pare-feu de nouvelle génération avec analyse comportementale des flux réseaux..."<br><br>
+      <strong>Bon :</strong> "Est-ce que vous savez ce qui se passerait si un employé cliquait sur un mauvais lien demain matin? Est-ce que vos données seraient récupérables? On a des clients qui ont perdu 3 semaines d'activité à cause de ça. Voilà ce qu'on protège."<br><br>
+      La technologie est la réponse. La douleur est la question. <strong>Commence toujours par la question.</strong>
     </div>
+  </div>
+</div>
 
-    <div class="steps">
-      <div class="step">
-        <div class="step-left">
-          <div class="step-num">1</div>
-          <div class="step-line"></div>
-        </div>
-        <div class="step-body">
-          <div class="step-title">Évaluation gratuite de l'infrastructure</div>
-          <div class="step-desc">C'est le meilleur pied dans la porte. Tu arrives en consultant, pas en vendeur. L'audit révèle des failles réelles, génère de la confiance immédiate et crée un contexte factuel pour toute la suite de la conversation. Proposer ça coûte rien — refuser ça, ça dit beaucoup.</div>
-        </div>
+<!-- ══════════════════════════════════════════════ -->
+<!-- 04. PARTENAIRES -->
+<!-- ══════════════════════════════════════════════ -->
+<div class="section" id="sec-partenaires">
+  <div class="sec-eyebrow">04 — Fondations</div>
+  <div class="sec-title">Partenaires<br><em>et marques</em></div>
+  <div class="sec-intro">Groupe DL est allié avec les plus grands manufacturiers mondiaux. Ces partenariats sont une marque de crédibilité — les grandes marques ne choisissent pas n'importe qui comme revendeur.</div>
+
+  <div class="block-label">Partenaires manufacturiers confirmés</div>
+  <div class="grid-3">
+    <div class="info-card blue">
+      <div class="card-title">Lenovo</div>
+      <div class="card-body">Postes de travail, serveurs ThinkSystem, solutions entreprise. Tu fais des formations Lenovo Learning Center — utilise cette expertise pour te différencier.</div>
+    </div>
+    <div class="info-card blue">
+      <div class="card-title">IBM</div>
+      <div class="card-body">Infrastructure enterprise, serveurs, solutions cloud hybride. Crédibilité maximale dans les grands comptes et le secteur public.</div>
+    </div>
+    <div class="info-card blue">
+      <div class="card-title">HP / HPE</div>
+      <div class="card-body">Postes de travail HP, imprimantes, serveurs HPE ProLiant. Gamme complète du bureau à la salle des serveurs.</div>
+    </div>
+    <div class="info-card blue">
+      <div class="card-title">Lexmark</div>
+      <div class="card-body">Solutions d'impression professionnelles. Imprimantes robustes pour environnements exigeants.</div>
+    </div>
+    <div class="info-card">
+      <div class="card-title">Microsoft</div>
+      <div class="card-body">Microsoft 365, Azure, Teams. Licences et déploiement. La majorité des PME québécoises sont dans l'écosystème Microsoft.</div>
+    </div>
+    <div class="info-card">
+      <div class="card-title">Autres partenaires clés</div>
+      <div class="card-body">Cisco (réseau), Fortinet (sécurité), Veeam (sauvegarde), VMware (virtualisation), Dell Technologies. Demande à ton équipe la liste complète des certifications actives.</div>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <div class="block-label">Pourquoi les partenariats sont un argument de vente</div>
+  <ul class="bullet-list">
+    <li><strong>Certifications = expertise validée.</strong> Groupe DL ne peut pas revendre ces marques sans former et certifier son équipe. Ce n'est pas n'importe qui qui peut devenir revendeur Lenovo ou Cisco.</li>
+    <li><strong>Accès au support niveau 2.</strong> En cas de problème complexe, Groupe DL a accès aux équipes techniques des manufacturiers — ce qu'un client gérant ses TI seul n'a pas.</li>
+    <li><strong>Prix compétitifs négociés.</strong> Les partenariats donnent accès à des tarifs que le client ne peut pas obtenir en achetant directement.</li>
+    <li><strong>Garanties et certifications produits.</strong> Le matériel est configuré, déployé et maintenu par des techniciens certifiés — pas par un employé qui "se débrouille en TI".</li>
+  </ul>
+</div>
+
+<!-- ══════════════════════════════════════════════ -->
+<!-- 05. IDENTIFIER LE BON PROSPECT -->
+<!-- ══════════════════════════════════════════════ -->
+<div class="section" id="sec-prospect">
+  <div class="sec-eyebrow">05 — Vente terrain</div>
+  <div class="sec-title">Identifier<br><em>le bon prospect</em></div>
+  <div class="sec-intro">Le temps est ta ressource la plus rare. Tout prospecter, c'est ne rien prospecter. Voici comment reconnaître un prospect chaud, qualifier vite, et ne pas perdre de temps avec les mauvaises cibles.</div>
+
+  <div class="block-label">Profil idéal du client Groupe DL (ICP)</div>
+  <div class="grid-2">
+    <div class="info-card green">
+      <div class="card-title">Critères démographiques</div>
+      <div class="card-body">
+        <strong>Taille :</strong> 5 à 200 employés (coeur de cible : 20–80)<br>
+        <strong>Région :</strong> Outaouais, Laurentides, Abitibi, Ottawa<br>
+        <strong>Type :</strong> PME privée, organisme à but non lucratif, secteur public régional<br>
+        <strong>Budget TI :</strong> Capable de 500 $ à 10 000 $/mois en services gérés
       </div>
-
-      <div class="step">
-        <div class="step-left">
-          <div class="step-num">2</div>
-          <div class="step-line"></div>
-        </div>
-        <div class="step-body">
-          <div class="step-title">Découverte des douleurs</div>
-          <div class="step-desc">Questions ouvertes. Écoute active. On ne parle pas encore de produits — on comprend leur réalité. Quelles sont les frictions quotidiennes? Qui gère les TI? Que se passe-t-il quand quelque chose tombe en panne? Plus tu creuses, plus ta proposition sera précise et difficile à refuser.</div>
-        </div>
-      </div>
-
-      <div class="step">
-        <div class="step-left">
-          <div class="step-num">3</div>
-          <div class="step-line"></div>
-        </div>
-        <div class="step-body">
-          <div class="step-title">Proposition personnalisée</div>
-          <div class="step-desc">Soumission claire : services recommandés, SLA, valeur attendue, ROI. Mettre l'accent sur la réduction des risques et la continuité des opérations — pas sur les specs techniques. Si possible, présenter en deux options (de base vs complet) pour laisser le choix au client plutôt que de le placer devant un oui/non.</div>
-        </div>
-      </div>
-
-      <div class="step">
-        <div class="step-left">
-          <div class="step-num">4</div>
-          <div class="step-line"></div>
-        </div>
-        <div class="step-body">
-          <div class="step-title">Gestion des objections</div>
-          <div class="step-desc">Écouter sans interrompre. Valider la préoccupation (ne jamais invalider). Recadrer en termes de coût de l'inaction vs coût de la solution. Méthode Feel-Felt-Found : « Je comprends ce que tu ressens — d'autres clients se sentaient pareil au début — voici ce qu'ils ont constaté après. »</div>
-        </div>
-      </div>
-
-      <div class="step">
-        <div class="step-left">
-          <div class="step-num">5</div>
-          <div class="step-line"></div>
-        </div>
-        <div class="step-body">
-          <div class="step-title">Fermeture et suivi</div>
-          <div class="step-desc">Chaque interaction doit faire avancer le prospect d'au moins une étape. Si pas de oui aujourd'hui — toujours repartir avec une prochaine action concrète (date de rappel, démo, évaluation). Un client traité avec respect et professionnalisme revient — souvent au moment où un problème surgit.</div>
-        </div>
+    </div>
+    <div class="info-card green">
+      <div class="card-title">Critères comportementaux</div>
+      <div class="card-body">
+        <strong>Signaux chauds :</strong> Déménagement imminent · Croissance rapide · Nouveau dirigeant · Incident de sécurité récent · Contrat avec concurrent qui expire · Plaintes sur le fournisseur actuel · Renouvellement de parc informatique · Ouverture d'un nouveau bureau
       </div>
     </div>
   </div>
 
-  <!-- ════ SOLUTIONS ════ -->
-  <div class="section" id="sec-solutions">
-    <div class="section-header">
-      <div class="section-eyebrow">Arguments de vente</div>
-      <div class="section-title">Vendre chaque <em>solution</em></div>
-      <div class="section-intro">Pour chaque produit, un angle d'attaque précis, les douleurs à cibler et les arguments qui font mouche. Adapte le discours au contexte du prospect.</div>
-    </div>
+  <div class="divider"></div>
 
-    <div class="sol-tabs" id="sol-tabs">
-      <button class="sol-tab active" onclick="showSol('securite', this)">Sécurité</button>
-      <button class="sol-tab" onclick="showSol('cloud', this)">Cloud</button>
-      <button class="sol-tab" onclick="showSol('infra', this)">Infrastructure</button>
-      <button class="sol-tab" onclick="showSol('backup', this)">Sauvegarde</button>
-      <button class="sol-tab" onclick="showSol('support', this)">Support 24/7</button>
-      <button class="sol-tab" onclick="showSol('services', this)">Services</button>
-      <button class="sol-tab" onclick="showSol('telecom', this)">Télécom</button>
-      <button class="sol-tab" onclick="showSol('voip', this)">Téléphonie IP</button>
-      <button class="sol-tab" onclick="showSol('video', this)">Vidéo-conf.</button>
-      <button class="sol-tab" onclick="showSol('poste', this)">Postes</button>
-      <button class="sol-tab" onclick="showSol('impression', this)">Impression</button>
-      <button class="sol-tab" onclick="showSol('cable', this)">Câblage</button>
-    </div>
-
-    <!-- SÉCURITÉ -->
-    <div class="sol-pane active" id="sol-securite">
-      <div class="sol-card">
-        <div class="sol-card-header">
-          <div class="sol-icon" style="background:rgba(255,71,87,0.15)">🛡️</div>
-          <div>
-            <div class="sol-card-title">Sécurité informatique</div>
-            <div class="sol-card-sub">Pare-feu · Posture de sécurité · Tests d'intrusion</div>
-          </div>
-        </div>
-        <div class="sol-card-body">
-          <div class="sol-angle">Angle : La peur est un levier légitime ici. La question n'est pas "si" une attaque arrive — c'est "quand". Et le coût d'une attaque dépasse toujours le coût de la protection.</div>
-          <ul class="bullet-list">
-            <li>80 % des cyberattaques visent des PME — trop petites pour investir seules, trop importantes pour être ignorées par les pirates</li>
-            <li>Le pare-feu de Groupe DL = surveillance continue 24/7 des flux entrants et sortants, pas juste un logiciel qu'on installe et oublie</li>
-            <li>L'évaluation de posture révèle des failles que le client ne soupçonne pas — c'est souvent le déclencheur de la vente</li>
-            <li>Les tests d'intrusion simulent une vraie attaque — le client voit concrètement sa vulnérabilité, pas juste un rapport théorique</li>
-            <li>Une journée d'arrêt suite à un ransomware coûte souvent plus cher que 1 à 3 ans de service de sécurité géré</li>
-            <li>Conformité réglementaire : plusieurs secteurs (santé, finance, juridique) ont des obligations légales de protection des données</li>
-          </ul>
-        </div>
+  <div class="block-label">Qualification rapide — le modèle BANT adapté MSP</div>
+  <div class="step-list">
+    <div class="step-item">
+      <div class="step-left"><div class="step-circle">B</div><div class="step-line"></div></div>
+      <div class="step-body">
+        <div class="step-title">Budget — Ont-ils les moyens?</div>
+        <p>Ne pas demander directement "quel est votre budget TI" — ça ferme les gens. Demander plutôt : <em>"Vous avez actuellement un fournisseur TI? Vous faites des appels de service ponctuels ou vous avez un contrat mensuel?"</em> Ça révèle leur maturité et leur capacité à payer.</p>
       </div>
     </div>
-
-    <!-- CLOUD -->
-    <div class="sol-pane" id="sol-cloud">
-      <div class="sol-card">
-        <div class="sol-card-header">
-          <div class="sol-icon" style="background:rgba(0,194,255,0.12)">☁️</div>
-          <div>
-            <div class="sol-card-title">Infonuagique</div>
-            <div class="sol-card-sub">Cloud public · Cloud privé · Serveurs dédiés · Hébergement</div>
-          </div>
-        </div>
-        <div class="sol-card-body">
-          <div class="sol-angle">Angle : Flexibilité et contrôle des coûts. Le cloud élimine les gros investissements en matériel et transforme le CAPEX en OPEX prévisible mensuel.</div>
-          <ul class="bullet-list">
-            <li>Plus de serveurs physiques à entretenir, à refroidir, à remplacer — ça simplifie radicalement l'opération</li>
-            <li>Cloud public : idéal pour les charges variables, on paie seulement ce qu'on utilise — ROI immédiat</li>
-            <li>Cloud privé : pour les données sensibles ou les entreprises avec des exigences de conformité strictes</li>
-            <li>Accès aux données de partout — télétravail et équipes multi-sites facilités sans investissement réseau supplémentaire</li>
-            <li>Scalabilité instantanée : croissance de 20 % de la PME? Pas de nouveau serveur à acheter — on augmente les ressources en quelques clics</li>
-            <li>Hébergement avec sauvegardes régulières incluses — la continuité est assurée même en cas de défaillance</li>
-          </ul>
-        </div>
+    <div class="step-item">
+      <div class="step-left"><div class="step-circle">A</div><div class="step-line"></div></div>
+      <div class="step-body">
+        <div class="step-title">Autorité — Qui décide?</div>
+        <p>Dans les PME, le décideur est souvent le propriétaire ou le DG. Mais parfois c'est le directeur finances ou le DRH qui initie. Toujours demander : <em>"Qui d'autre est impliqué dans les décisions technologiques?"</em> Ne jamais perdre de temps avec quelqu'un qui n'a pas le pouvoir de dire oui.</p>
       </div>
     </div>
-
-    <!-- INFRA -->
-    <div class="sol-pane" id="sol-infra">
-      <div class="sol-card">
-        <div class="sol-card-header">
-          <div class="sol-icon" style="background:rgba(255,184,48,0.12)">🖥️</div>
-          <div>
-            <div class="sol-card-title">Infrastructure</div>
-            <div class="sol-card-sub">Serveurs · Stockage · Hébergement de données</div>
-          </div>
-        </div>
-        <div class="sol-card-body">
-          <div class="sol-angle">Angle : La fondation de tout le reste. Sans infrastructure solide, toutes les autres technologies sont instables. Vendre la tranquillité d'esprit et la continuité opérationnelle.</div>
-          <ul class="bullet-list">
-            <li>Serveurs vieillissants = risque de panne inattendue à n'importe quel moment — souvent au pire moment possible</li>
-            <li>Solutions évolutives : acheter pour les besoins d'aujourd'hui, extensible facilement pour demain</li>
-            <li>Stockage sécurisé et géré : données critiques protégées, disponibles rapidement quand nécessaire</li>
-            <li>Hébergement professionnel : plus fiable et sécurisé qu'un serveur dans un coin de bureau ou une salle de stockage</li>
-            <li>Partenaires stratégiques sélectionnés : matériel de qualité professionnelle, pas du grand public</li>
-          </ul>
-        </div>
+    <div class="step-item">
+      <div class="step-left"><div class="step-circle">N</div><div class="step-line"></div></div>
+      <div class="step-body">
+        <div class="step-title">Besoin — Ont-ils une vraie douleur?</div>
+        <p>C'est la question la plus importante. Pas "est-ce qu'ils ont besoin de TI" — tout le monde en a besoin. Mais : est-ce que la douleur est assez forte pour déclencher une action? Un client "satisfait" de son fournisseur actuel a quand même besoin d'une évaluation gratuite pour découvrir ce qu'il ne sait pas encore.</p>
       </div>
     </div>
-
-    <!-- BACKUP -->
-    <div class="sol-pane" id="sol-backup">
-      <div class="sol-card">
-        <div class="sol-card-header">
-          <div class="sol-icon" style="background:rgba(0,212,160,0.12)">💾</div>
-          <div>
-            <div class="sol-card-title">Sauvegarde & réplication</div>
-            <div class="sol-card-sub">Sauvegarde automatisée · Réplication temps réel · Reprise après sinistre</div>
-          </div>
-        </div>
-        <div class="sol-card-body">
-          <div class="sol-angle">Angle : Quand le désastre arrive — et il arrive — la question est combien de temps avant de reprendre. La différence entre 2 heures et 2 jours, c'est souvent la survie de l'entreprise.</div>
-          <ul class="bullet-list">
-            <li>Sauvegarde automatisée = aucune intervention humaine nécessaire, ça se fait en arrière-plan</li>
-            <li>Réplication en temps réel sur sites distincts : si le bureau principal tombe, les données sont ailleurs, intactes</li>
-            <li>Reprise rapide après sinistre (incendie, dégât d'eau, ransomware) — continuité des opérations assurée</li>
-            <li>Demander : « Si vous perdez toutes vos données ce soir, qu'est-ce qui se passe demain matin? » — souvent, personne n'a de réponse claire</li>
-            <li>Coût d'une perte de données vs coût de la protection : le calcul est rarement en faveur de ne rien faire</li>
-          </ul>
-        </div>
-      </div>
-    </div>
-
-    <!-- SUPPORT -->
-    <div class="sol-pane" id="sol-support">
-      <div class="sol-card">
-        <div class="sol-card-header">
-          <div class="sol-icon" style="background:rgba(0,212,160,0.12)">🎧</div>
-          <div>
-            <div class="sol-card-title">Centre d'assistance technique</div>
-            <div class="sol-card-sub">Support 24/7 · Gestion d'infrastructure · Personnalisation</div>
-          </div>
-        </div>
-        <div class="sol-card-body">
-          <div class="sol-angle">Angle : Le client veut se concentrer sur son coeur de métier — pas gérer des pannes informatiques. Groupe DL devient son département TI externalisé, sans les coûts d'un employé à temps plein.</div>
-          <ul class="bullet-list">
-            <li>Disponibilité 24/7 — les pannes n'attendent pas 9h le lendemain matin</li>
-            <li>Approche proactive : anticiper et corriger les problèmes avant qu'ils surviennent, pas juste réagir</li>
-            <li>Moins cher qu'un employé TI interne : salaire + avantages + formation + remplacement — le calcul est rapide</li>
-            <li>Équipe de spécialistes vs un seul généraliste : Groupe DL a des experts dans chaque domaine</li>
-            <li>Rapports de gestion mensuels : le client sait exactement ce qu'on fait pour lui — zéro boîte noire</li>
-            <li>Innovation continue : Groupe DL reste à la pointe, le client bénéficie des dernières technologies sans devoir faire la veille lui-même</li>
-          </ul>
-        </div>
-      </div>
-    </div>
-
-    <!-- SERVICES -->
-    <div class="sol-pane" id="sol-services">
-      <div class="sol-card">
-        <div class="sol-card-header">
-          <div class="sol-icon" style="background:rgba(255,107,53,0.12)">🔧</div>
-          <div>
-            <div class="sol-card-title">Services professionnels</div>
-            <div class="sol-card-sub">Service à distance · Sur place · Conseil stratégique</div>
-          </div>
-        </div>
-        <div class="sol-card-body">
-          <div class="sol-angle">Angle : Flexibilité totale. Besoin d'aide rapidement? On règle ça à distance en minutes. Problème complexe? On se déplace. Le client n'a jamais à transporter son équipement.</div>
-          <ul class="bullet-list">
-            <li>Service à distance : résolution en minutes depuis n'importe où — pas besoin de se déplacer ni d'attendre</li>
-            <li>Service sur place : l'équipe vient chez le client — installations, configurations, réparations complexes</li>
-            <li>Pas d'équipement à transporter : le client reste dans son bureau pendant qu'on règle le problème</li>
-            <li>Soutien post-service : Groupe DL reste disponible même après l'intervention, pas juste pendant</li>
-            <li>Conseil stratégique : aide pour prendre les bonnes décisions TI en fonction des objectifs d'affaires, pas juste les problèmes techniques</li>
-          </ul>
-        </div>
-      </div>
-    </div>
-
-    <!-- TELECOM -->
-    <div class="sol-pane" id="sol-telecom">
-      <div class="sol-card">
-        <div class="sol-card-header">
-          <div class="sol-icon" style="background:rgba(0,194,255,0.12)">🌐</div>
-          <div>
-            <div class="sol-card-title">Télécommunications</div>
-            <div class="sol-card-sub">Réseau · WiFi entreprise · Commutateurs</div>
-          </div>
-        </div>
-        <div class="sol-card-body">
-          <div class="sol-angle">Angle : Un réseau lent ou instable coûte du temps et de la frustration à chaque employé, chaque jour. C'est une perte silencieuse que peu de dirigeants ont quantifiée.</div>
-          <ul class="bullet-list">
-            <li>WiFi fiable dans tous les espaces — finir les zones mortes et les connexions instables qui font perdre du temps</li>
-            <li>Commutateurs : unifient données, voix et vidéo sur une seule infrastructure — moins de câbles, moins de complications</li>
-            <li>Visibilité complète sur le réseau : surveiller les performances, identifier les goulets d'étranglement, optimiser</li>
-            <li>Évaluation réseau gratuite : identifier les failles actuelles sans engagement — excellent pied dans la porte</li>
-            <li>Infrastructure évolutive : le réseau grandit avec l'entreprise sans repartir à zéro</li>
-          </ul>
-        </div>
-      </div>
-    </div>
-
-    <!-- VOIP -->
-    <div class="sol-pane" id="sol-voip">
-      <div class="sol-card">
-        <div class="sol-card-header">
-          <div class="sol-icon" style="background:rgba(0,212,160,0.12)">📞</div>
-          <div>
-            <div class="sol-card-title">Téléphonie IP</div>
-            <div class="sol-card-sub">Solution hybride · IP pure · Gestion centralisée</div>
-          </div>
-        </div>
-        <div class="sol-card-body">
-          <div class="sol-angle">Angle : Économies significatives vs les lignes traditionnelles, fonctionnalités avancées, et continuité lors des déménagements ou expansions. Pas de remplacement brutal — transition en douceur.</div>
-          <ul class="bullet-list">
-            <li>Solution hybride : garder ce qui fonctionne déjà, ajouter la puissance de l'IP progressivement</li>
-            <li>Réduction de coûts réelle sur les factures téléphoniques mensuelles — ROI calculable et rapide</li>
-            <li>Messagerie vocale, transferts, conférences, mobilité intégrée — tout dans un seul système</li>
-            <li>Employés accessibles sur leur numéro de bureau, même en télétravail — image professionnelle préservée</li>
-            <li>Gestion centralisée : ajouter ou retirer une ligne sans technicien sur place</li>
-            <li>Qualité audio cristalline — les appels clients reflètent le professionnalisme de l'entreprise</li>
-          </ul>
-        </div>
-      </div>
-    </div>
-
-    <!-- VIDEO -->
-    <div class="sol-pane" id="sol-video">
-      <div class="sol-card">
-        <div class="sol-card-header">
-          <div class="sol-icon" style="background:rgba(0,194,255,0.12)">🎥</div>
-          <div>
-            <div class="sol-card-title">Vidéo-conférence & tableaux interactifs</div>
-            <div class="sol-card-sub">Solutions vidéo · Audio · Interactivité</div>
-          </div>
-        </div>
-        <div class="sol-card-body">
-          <div class="sol-angle">Angle : Le télétravail est permanent. Une mauvaise réunion hybride coûte du temps et de la frustration à toute l'équipe. Investir dans des outils qui fonctionnent vraiment, c'est investir dans la productivité collective.</div>
-          <ul class="bullet-list">
-            <li>Qualité audio/vidéo professionnelle — finir les "tu m'entends?" et les images pixélisées</li>
-            <li>Tableaux interactifs : formation, ateliers clients, présentations — engagement décuplé</li>
-            <li>Salles de réunion modernisées : image professionnelle lors des visites clients ou des entrevues</li>
-            <li>Compatible Teams, Zoom, Meet — pas de changement de plateforme nécessaire</li>
-            <li>Outils de vote et d'interaction en temps réel : réunions plus engageantes, décisions plus rapides</li>
-          </ul>
-        </div>
-      </div>
-    </div>
-
-    <!-- POSTE -->
-    <div class="sol-pane" id="sol-poste">
-      <div class="sol-card">
-        <div class="sol-card-header">
-          <div class="sol-icon" style="background:rgba(255,107,53,0.12)">💻</div>
-          <div>
-            <div class="sol-card-title">Postes de travail</div>
-            <div class="sol-card-sub">Desktops · Portables · Moniteurs · Accessoires</div>
-          </div>
-        </div>
-        <div class="sol-card-body">
-          <div class="sol-angle">Angle : Un employé avec un ordinateur lent perd facilement 30 à 60 minutes par jour. Multiplié par 10 employés, sur 250 jours ouvrables — le calcul du ROI est immédiat et brutal.</div>
-          <ul class="bullet-list">
-            <li>Postes configurés sur mesure selon le rôle : pas le même équipement pour l'administration et pour la création graphique</li>
-            <li>Portables pour les équipes mobiles et le télétravail : puissance + légèreté, sans compromis</li>
-            <li>Moniteurs haute résolution : moins de fatigue visuelle, meilleure concentration, plus de surface de travail</li>
-            <li>Accessoires ergonomiques : prévenir les douleurs musculo-squelettiques = moins d'absences</li>
-            <li>Achat groupé pour les entreprises : meilleur prix, configuration uniforme, livraison rapide</li>
-            <li>Financement disponible : renouveler le parc informatique sans immobiliser le capital</li>
-          </ul>
-        </div>
-      </div>
-    </div>
-
-    <!-- IMPRESSION -->
-    <div class="sol-pane" id="sol-impression">
-      <div class="sol-card">
-        <div class="sol-card-header">
-          <div class="sol-icon" style="background:rgba(255,184,48,0.12)">🖨️</div>
-          <div>
-            <div class="sol-card-title">Solutions d'impression</div>
-            <div class="sol-card-sub">Imprimantes · Consommables · Accessoires</div>
-          </div>
-        </div>
-        <div class="sol-card-body">
-          <div class="sol-angle">Angle : Un seul fournisseur pour l'équipement, les consommables et les accessoires. Simplicité, fiabilité, et une image de marque soignée dans tous les documents produits.</div>
-          <ul class="bullet-list">
-            <li>Imprimantes professionnelles = documents clients impeccables — la qualité de l'impression reflète le sérieux de l'entreprise</li>
-            <li>Consommables de qualité : moins de reprises, moins de gaspillage, résultats constants impression après impression</li>
-            <li>Accessoires complémentaires (agrafeuses, perforatrices) — tout au même endroit, une seule facture</li>
-            <li>Vente croisée naturelle : à chaque achat de poste de travail, proposer l'imprimante et les consommables</li>
-            <li>Service et support inclus : un problème avec l'imprimante? Même numéro, même équipe</li>
-          </ul>
-        </div>
-      </div>
-    </div>
-
-    <!-- CÂBLAGE -->
-    <div class="sol-pane" id="sol-cable">
-      <div class="sol-card">
-        <div class="sol-card-header">
-          <div class="sol-icon" style="background:rgba(0,212,160,0.12)">🔌</div>
-          <div>
-            <div class="sol-card-title">Câblage & fibre</div>
-            <div class="sol-card-sub">Installation · Réorganisation · Fibre optique</div>
-          </div>
-        </div>
-        <div class="sol-card-body">
-          <div class="sol-angle">Angle : La fondation physique de toute l'infrastructure numérique. Un mauvais câblage bride les meilleures technologies — c'est souvent le chainon manquant qu'on découvre lors de l'évaluation.</div>
-          <ul class="bullet-list">
-            <li>Installation structurée : un réseau propre, documenté, extensible — pas un amas de câbles qu'on ne comprend plus</li>
-            <li>Réorganisation : transformer une infrastructure chaotique en infrastructure agile sans repartir à zéro</li>
-            <li>Fibre optique : débits maximaux pour les environnements exigeants ou les bâtiments multi-étages</li>
-            <li>Se vend naturellement avec tout déménagement, rénovation ou expansion des locaux</li>
-            <li>Base nécessaire pour toute solution WiFi, VoIP, ou cloud performante — les opportunités de vente croisée sont naturelles</li>
-          </ul>
-        </div>
+    <div class="step-item">
+      <div class="step-left"><div class="step-circle">T</div><div class="step-line"></div></div>
+      <div class="step-body">
+        <div class="step-title">Timing — Est-ce le bon moment?</div>
+        <p>Le timing idéal c'est maintenant — mais il faut respecter les contraintes du client. Si le budget est fermé jusqu'en janvier, planifier un suivi stratégique pour décembre. Si un contrat avec un concurrent expire dans 3 mois — c'est une opportunité active. Toujours repartir avec une date de suivi précise.</p>
       </div>
     </div>
   </div>
 
-  <!-- ════ DÉCOUVERTE ════ -->
-  <div class="section" id="sec-decouverte">
-    <div class="section-header">
-      <div class="section-eyebrow">Questions de découverte</div>
-      <div class="section-title">Creuser pour <em>comprendre</em></div>
-      <div class="section-intro">Ces questions sont conçues pour révéler les douleurs réelles du prospect — souvent des problèmes qu'il n'avait pas formulés clairement avant de te parler.</div>
-    </div>
+  <div class="divider"></div>
 
-    <div class="question-block">
-      <div class="question-item">
-        <div class="question-tag">Infrastructure</div>
-        <div class="question-text">« Si votre serveur tombait demain matin à 8h, combien de temps avant que vos opérations soient complètement paralysées? Avez-vous un plan de relève documenté? »</div>
-      </div>
-      <div class="question-item">
-        <div class="question-tag">Sécurité</div>
-        <div class="question-text">« Avez-vous déjà subi une tentative d'hameçonnage, une infection ou une brèche? Qui s'occupe concrètement de la sécurité de vos données en ce moment? »</div>
-      </div>
-      <div class="question-item">
-        <div class="question-tag">Support</div>
-        <div class="question-text">« Quand quelqu'un a un problème informatique chez vous, qui appelle-t-on? Combien de temps ça prend avant d'être réglé en moyenne? Qui paie pour ça? »</div>
-      </div>
-      <div class="question-item">
-        <div class="question-tag">Croissance</div>
-        <div class="question-text">« Est-ce que votre infrastructure actuelle pourrait absorber 20 à 30 % de croissance sans problème? Qu'est-ce qui bloquerait en premier? »</div>
-      </div>
-      <div class="question-item">
-        <div class="question-tag">Coûts TI</div>
-        <div class="question-text">« Savez-vous combien vous coûtent vos TI en ce moment, toutes dépenses confondues : équipement, réparations ponctuelles, temps d'employés perdus sur des problèmes? »</div>
-      </div>
-      <div class="question-item">
-        <div class="question-tag">Télétravail</div>
-        <div class="question-text">« Comment vos équipes se connectent au bureau à distance en ce moment? Est-ce que ça fonctionne vraiment bien pour tout le monde, ou il y a des frictions? »</div>
-      </div>
-      <div class="question-item">
-        <div class="question-tag">Sauvegarde</div>
-        <div class="question-text">« Si vous perdiez toutes vos données ce soir suite à une attaque ou une panne, quelle serait la dernière copie récupérable? Et où est-elle stockée? »</div>
-      </div>
-      <div class="question-item">
-        <div class="question-tag">Communication</div>
-        <div class="question-text">« Comment vos équipes communiquent entre elles et avec vos clients? Est-ce que vos outils de téléphonie et de vidéoconférence répondent vraiment à vos besoins? »</div>
-      </div>
-      <div class="question-item">
-        <div class="question-tag">Fournisseur actuel</div>
-        <div class="question-text">« Vous avez déjà quelqu'un pour vos TI — qu'est-ce qui fonctionne bien avec eux? Et s'il y avait une chose que vous changeriez, ce serait quoi? »</div>
+  <div class="block-label">Où prospecter dans la région</div>
+  <ul class="bullet-list">
+    <li><strong>Chambres de commerce locales</strong> — Maniwaki, Gatineau, Mont-Laurier, Mont-Tremblant. Les membres sont exactement ta cible.</li>
+    <li><strong>SADC (Sociétés d'aide au développement des collectivités)</strong> — Réseau régional, accès direct aux PME en développement.</li>
+    <li><strong>LinkedIn Sales Navigator</strong> — Filtrer par région + industrie + taille d'entreprise. Puissant pour l'Outaouais et les Laurentides.</li>
+    <li><strong>Nouvelles locales</strong> — Déménagements, agrandissements, nouvelles embauches, fusions. Ce sont des signaux d'achat.</li>
+    <li><strong>Bouche-à-oreille des clients actuels</strong> — Chaque client satisfait devrait te référer 2-3 entreprises dans son réseau. Demande systématiquement.</li>
+    <li><strong>Réseaux d'affaires sectoriels</strong> — Associations d'architectes, d'ingénieurs, de comptables, de professionnels de la santé. Chaque secteur a ses regroupements.</li>
+  </ul>
+</div>
+
+<!-- ══════════════════════════════════════════════ -->
+<!-- 06. PROCESSUS DE VENTE -->
+<!-- ══════════════════════════════════════════════ -->
+<div class="section" id="sec-processus">
+  <div class="sec-eyebrow">06 — Vente terrain</div>
+  <div class="sec-title">Processus<br><em>de vente complet</em></div>
+  <div class="sec-intro">Un cycle MSP PME dure typiquement 30 à 90 jours. Chaque étape a un objectif précis — et rater une étape rallonge tout le cycle. Voici le processus optimal, étape par étape.</div>
+
+  <div class="block-label">Les 7 étapes — du premier contact à la signature</div>
+  <div class="step-list">
+    <div class="step-item">
+      <div class="step-left"><div class="step-circle">1</div><div class="step-line"></div></div>
+      <div class="step-body">
+        <div class="step-title">Prospection et premier contact</div>
+        <p><strong>Objectif de l'étape :</strong> Décrocher une conversation, pas une vente. Le premier contact ne vend rien — il ouvre une porte.</p>
+        <p><strong>Script d'accroche :</strong> "Bonjour, je représente Groupe DL dans la région. On est le partenaire TI de référence ici depuis 37 ans. On offre des évaluations gratuites de l'infrastructure — ça vous dirait de savoir exactement où vous en êtes?"</p>
+        <p><strong>Objectif concret :</strong> Rendez-vous de découverte confirmé avec le bon décideur.</p>
       </div>
     </div>
-  </div>
-
-  <!-- ════ OBJECTIONS ════ -->
-  <div class="section" id="sec-objections">
-    <div class="section-header">
-      <div class="section-eyebrow">Gestion des objections</div>
-      <div class="section-title">Transformer le <em>non</em> en oui</div>
-      <div class="section-intro">Une objection n'est jamais un refus définitif — c'est une demande d'information ou de réassurance. Écouter, valider, recadrer.</div>
+    <div class="step-item">
+      <div class="step-left"><div class="step-circle">2</div><div class="step-line"></div></div>
+      <div class="step-body">
+        <div class="step-title">Réunion de découverte — écouter, pas pitcher</div>
+        <p><strong>Objectif :</strong> Comprendre la réalité du client en profondeur. Parler 20% du temps, écouter 80%.</p>
+        <p>Poser les questions de découverte (voir section 07). Prendre des notes détaillées. Ne pas encore parler de solutions. Terminer par : <em>"Basé sur ce que vous m'avez dit, je pense qu'on peut vous aider. Est-ce que ça vous va si je reviens avec une proposition personnalisée cette semaine?"</em></p>
+      </div>
     </div>
-
-    <div class="objection-block">
-      <div class="objection-item">
-        <div class="objection-q"><span class="obj-badge">Objection 1</span> « C'est trop cher. »</div>
-        <div class="objection-a">« Je comprends, c'est un investissement réel. Mais regardons ensemble ce que ça vous coûte <strong>en ce moment</strong> : temps d'arrêt non planifiés, réparations d'urgence, employés qui passent du temps sur des problèmes TI au lieu de leur vrai travail... Souvent, notre service se finance lui-même. Voulez-vous qu'on calcule ça ensemble? »<br><br><strong>Levier :</strong> Proposer le financement pour transformer le CAPEX en mensualité prévisible.</div>
+    <div class="step-item">
+      <div class="step-left"><div class="step-circle">3</div><div class="step-line"></div></div>
+      <div class="step-body">
+        <div class="step-title">Évaluation gratuite de l'infrastructure</div>
+        <p><strong>C'est le levier le plus puissant de Groupe DL.</strong> Un technicien passe une demi-journée chez le client, analyse le réseau, les serveurs, la sécurité, les sauvegardes. <strong>9 fois sur 10, l'évaluation révèle au moins une faille critique</strong> que le client ne connaissait pas.</p>
+        <p>Cette étape transforme Groupe DL de "fournisseur potentiel" à "conseiller de confiance" — avant même d'avoir vendu quoi que ce soit.</p>
       </div>
-
-      <div class="objection-item">
-        <div class="objection-q"><span class="obj-badge">Objection 2</span> « On a déjà quelqu'un pour ça. »</div>
-        <div class="objection-a">« Tant mieux — avoir un partenaire de confiance, c'est important. Juste par curiosité : est-ce qu'ils font des évaluations de sécurité proactives? Comment se passe leur temps de réponse en dehors des heures d'ouverture? Je ne cherche pas à remplacer quiconque — parfois une deuxième opinion révèle des angles morts que personne n'avait vus. »<br><br><strong>Levier :</strong> Proposer une évaluation gratuite — sans engagement, sans pression. Laisser les résultats parler.</div>
+    </div>
+    <div class="step-item">
+      <div class="step-left"><div class="step-circle">4</div><div class="step-line"></div></div>
+      <div class="step-body">
+        <div class="step-title">Présentation du rapport et des recommandations</div>
+        <p>Présenter les résultats de l'évaluation : ce qui fonctionne bien, ce qui est risqué, ce qui est urgent. <strong>Toujours quantifier les risques</strong> — "Si ce serveur tombe en panne, vous perdez X jours d'activité, soit environ Y $ de perte."</p>
+        <p>Proposer deux ou trois options (de base, standard, premium) pour laisser le choix au client — éviter le oui/non brutal.</p>
       </div>
-
-      <div class="objection-item">
-        <div class="objection-q"><span class="obj-badge">Objection 3</span> « On est trop petits pour être une cible. »</div>
-        <div class="objection-a">« C'est une idée reçue très répandue — et les pirates le savent. En réalité, les PME représentent la majorité des victimes de ransomware, <strong>précisément parce qu'elles sont moins bien protégées</strong>. Les attaques sont automatisées et ne font pas de distinction par taille. Aucune entreprise n'est trop petite — certaines sont juste moins préparées que d'autres. »</div>
+    </div>
+    <div class="step-item">
+      <div class="step-left"><div class="step-circle">5</div><div class="step-line"></div></div>
+      <div class="step-body">
+        <div class="step-title">Gestion des objections</div>
+        <p>Les objections sont normales — elles signifient que le client s'intéresse mais a des inquiétudes. Écouter sans interrompre. Valider. Recadrer. (Voir section 08 pour toutes les réponses.)</p>
+        <p><strong>Règle d'or :</strong> Ne jamais répondre à une objection avec une contre-attaque. Toujours commencer par "Je comprends..." ou "C'est une bonne question..."</p>
       </div>
-
-      <div class="objection-item">
-        <div class="objection-q"><span class="obj-badge">Objection 4</span> « C'est pas le bon moment / attendons le prochain trimestre. »</div>
-        <div class="objection-a">« Je comprends — les budgets et les priorités, c'est réel. La question que je me pose avec vous : les risques qu'on a identifiés, eux, peuvent-ils attendre? Si une attaque ou une panne arrive entre-temps, le coût dépasse souvent plusieurs fois l'investissement dont on parle. On peut aussi <strong>structurer ça en phases</strong> pour s'aligner sur votre calendrier. »<br><br><strong>Levier :</strong> Proposer un démarrage minimal sur la sécurité ou la sauvegarde, puis construire le reste graduellement.</div>
+    </div>
+    <div class="step-item">
+      <div class="step-left"><div class="step-circle">6</div><div class="step-line"></div></div>
+      <div class="step-body">
+        <div class="step-title">Fermeture — toujours demander la prochaine étape</div>
+        <p>Ne jamais quitter une rencontre sans une prochaine action concrète et datée. Pas "je vous rappelle" — mais "Est-ce qu'on peut bloquer le 15 pour signer et commencer l'onboarding?" Si pas de signature ce jour — "Qu'est-ce qu'il vous faudrait de plus pour être prêt à avancer?"</p>
       </div>
-
-      <div class="objection-item">
-        <div class="objection-q"><span class="obj-badge">Objection 5</span> « C'est trop compliqué / on n'a pas le temps de gérer ça. »</div>
-        <div class="objection-a">« C'est exactement pour ça qu'on existe. Vous n'avez pas à gérer quoi que ce soit — c'est <strong>notre rôle</strong>. Notre centre d'assistance s'occupe de tout, à distance ou sur place. Vous continuez à vous concentrer sur votre business pendant qu'on gère vos TI en arrière-plan. »</div>
-      </div>
-
-      <div class="objection-item">
-        <div class="objection-q"><span class="obj-badge">Objection 6</span> « On a peur du changement / de migrer nos données. »</div>
-        <div class="objection-a">« C'est une préoccupation tout à fait légitime — une migration mal faite peut causer des problèmes réels. C'est pourquoi on commence toujours par une évaluation complète, on planifie chaque étape avec vous, et on s'assure que rien n'est perdu ou perturbé. <strong>On a fait ça des dizaines de fois</strong> — on sait où sont les pièges et comment les éviter. »</div>
+    </div>
+    <div class="step-item">
+      <div class="step-left"><div class="step-circle">7</div><div class="step-line"></div></div>
+      <div class="step-body">
+        <div class="step-title">Suivi et rétention — la vente continue après la signature</div>
+        <p>Un client signé est une opportunité de vente croisée permanente. Revue mensuelle par téléphone. Revue trimestrielle en personne. <strong>Chaque interaction est une occasion de renforcer la relation et d'identifier de nouveaux besoins.</strong></p>
+        <p>Les représentants qui excellent en rétention voient leur revenu par client doubler en 12-18 mois grâce aux services additionnels.</p>
       </div>
     </div>
   </div>
+</div>
 
-  <!-- ════ PHRASES ════ -->
-  <div class="section" id="sec-phrases">
-    <div class="section-header">
-      <div class="section-eyebrow">Accroche terrain</div>
-      <div class="section-title">Les mots qui <em>ouvrent</em> la porte</div>
-      <div class="section-intro">Des phrases testées pour les appels à froid, les visites terrain et les relances. L'objectif n'est pas de vendre — c'est d'obtenir la conversation suivante.</div>
-    </div>
+<!-- ══════════════════════════════════════════════ -->
+<!-- 07. QUESTIONS DE DÉCOUVERTE -->
+<!-- ══════════════════════════════════════════════ -->
+<div class="section" id="sec-decouverte">
+  <div class="sec-eyebrow">07 — Vente terrain</div>
+  <div class="sec-title">Questions<br><em>de découverte</em></div>
+  <div class="sec-intro">Les meilleures questions révèlent des problèmes que le client n'avait pas verbalisés. Une bonne question vaut 10 arguments de vente. Pose-les dans l'ordre — du général au spécifique.</div>
 
-    <div class="block-label">Appels à froid</div>
-    <div class="phrase-block">
-      <div class="phrase-item">Bonjour, je représente Groupe DL dans la région — on est le partenaire TI de référence pour les entreprises d'ici. On offre des évaluations gratuites de l'infrastructure, sans engagement. Est-ce que ça vous intéresserait de savoir exactement où vous en êtes?</div>
-      <div class="phrase-item">Je ne vous appelle pas pour vous vendre quelque chose aujourd'hui. Je veux juste comprendre comment vos TI fonctionnent — si tout va bien, parfait. Si on voit des zones d'amélioration, on en parle. Ça prendrait 20 minutes.</div>
-      <div class="phrase-item">On travaille avec des entreprises comme la vôtre dans la région, et 9 fois sur 10, l'évaluation qu'on fait révèle au moins une faille de sécurité ou une inefficacité que personne n'avait vue. C'est gratuit et ça prend moins d'une heure. Vous avez rien à perdre à savoir.</div>
-    </div>
+  <div class="block-label">Questions d'ouverture — briser la glace</div>
+  <div class="question-item"><div class="q-tag">Contexte</div><div class="q-text">"Comment est structurée votre équipe en ce moment — est-ce que vous avez quelqu'un d'interne qui s'occupe des TI, ou vous faites affaire avec des fournisseurs externes?"</div></div>
+  <div class="question-item"><div class="q-tag">Contexte</div><div class="q-text">"Depuis combien de temps vous êtes avec votre fournisseur TI actuel? Qu'est-ce qui vous a amené à choisir cette entreprise-là à l'époque?"</div></div>
 
-    <div class="divider"></div>
+  <div class="block-label" style="margin-top:20px">Questions sur la douleur — créer l'urgence</div>
+  <div class="question-item"><div class="q-tag">Infrastructure</div><div class="q-text">"Si votre serveur principal tombait en panne demain matin à 8h, combien de temps avant que vos opérations soient complètement paralysées? Avez-vous un plan de relève documenté?"</div></div>
+  <div class="question-item"><div class="q-tag">Sécurité</div><div class="q-text">"Avez-vous déjà subi une tentative d'hameçonnage, une infection, ou une brèche? Qui s'occupe concrètement de la sécurité de vos données en ce moment?"</div></div>
+  <div class="question-item"><div class="q-tag">Sauvegarde</div><div class="q-text">"Si vous perdiez toutes vos données ce soir — suite à une attaque ou une panne — quelle serait la dernière copie récupérable? Et où est-elle stockée exactement?"</div></div>
+  <div class="question-item"><div class="q-tag">Support</div><div class="q-text">"Quand quelqu'un a un problème informatique chez vous, qui appelle-t-on? Combien de temps ça prend en moyenne avant d'être réglé? Et ça vous coûte combien, ce temps d'arrêt?"</div></div>
+  <div class="question-item"><div class="q-tag">Coûts</div><div class="q-text">"Savez-vous combien vous coûtent vos TI en ce moment, toutes dépenses confondues — équipement, réparations ponctuelles, temps de vos employés perdu sur des problèmes?"</div></div>
 
-    <div class="block-label">Visites terrain / réseautage</div>
-    <div class="phrase-block">
-      <div class="phrase-item">On vient d'ouvrir une nouvelle offre d'évaluation gratuite pour les entreprises de la région — je passe voir quelques dirigeants cette semaine pour voir si ça peut être utile. Vous avez 15 minutes pour qu'on en parle?</div>
-      <div class="phrase-item">Je vois que vous utilisez [technologie/système visible] — on a justement aidé plusieurs entreprises similaires à moderniser ça et à réduire leurs coûts TI. Ça vous dirait qu'on regarde ensemble ce qu'on pourrait faire pour vous?</div>
-    </div>
+  <div class="block-label" style="margin-top:20px">Questions sur la croissance — penser long terme</div>
+  <div class="question-item"><div class="q-tag">Croissance</div><div class="q-text">"Est-ce que votre infrastructure actuelle pourrait absorber 20-30% de croissance sans problème? Qu'est-ce qui bloquerait en premier?"</div></div>
+  <div class="question-item"><div class="q-tag">Télétravail</div><div class="q-text">"Comment vos équipes se connectent au bureau à distance? Est-ce que ça fonctionne vraiment bien pour tout le monde, ou il y a des frictions quotidiennes?"</div></div>
+  <div class="question-item"><div class="q-tag">Satisfaction</div><div class="q-text">"Qu'est-ce qui fonctionne bien avec votre fournisseur actuel? Et s'il y avait une chose que vous changeriez demain, ce serait quoi?"</div></div>
+  <div class="question-item"><div class="q-tag">Décision</div><div class="q-text">"Si on vous présentait une solution qui réglait [problème identifié] pour moins cher que ce que vous payez maintenant — qu'est-ce qu'il vous faudrait pour avancer?"</div></div>
 
-    <div class="divider"></div>
+  <div class="divider"></div>
 
-    <div class="block-label">Relances après une première rencontre</div>
-    <div class="phrase-block">
-      <div class="phrase-item">Suite à notre discussion, j'ai préparé quelques observations sur ce qu'on a vu. Je voudrais vous les partager — pas pour vous faire une soumission formelle, juste pour que vous ayez une image claire de votre situation actuelle. 15 minutes cette semaine?</div>
-      <div class="phrase-item">Je voulais vous donner suite. Vous aviez mentionné [problème spécifique] — j'ai pensé à une approche concrète qui pourrait régler ça sans gros investissement au départ. Ça vaut la peine d'en parler.</div>
+  <div class="info-card gold">
+    <div class="card-title">La question la plus puissante de toutes</div>
+    <div class="card-body">"Qu'est-ce qui se passerait dans votre entreprise si ce problème-là n'était jamais réglé? Dans 6 mois? Dans 2 ans?"<br><br>Cette question force le prospect à visualiser le coût de l'inaction. C'est souvent là que la décision se prend.</div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════ -->
+<!-- 08. OBJECTIONS -->
+<!-- ══════════════════════════════════════════════ -->
+<div class="section" id="sec-objections">
+  <div class="sec-eyebrow">08 — Vente terrain</div>
+  <div class="sec-title">Gérer<br><em>toutes les objections</em></div>
+  <div class="sec-intro">Une objection est rarement un refus — c'est une demande déguisée de plus d'information ou de réassurance. La méthode : Écouter — Valider — Recadrer — Avancer.</div>
+
+  <div class="objection">
+    <div class="obj-q"><span class="obj-tag">Prix</span>"C'est trop cher."</div>
+    <div class="obj-a">
+      "Je comprends — c'est un investissement réel. Est-ce que vous pouvez me dire par rapport à quoi c'est trop cher? Par rapport à votre budget, ou par rapport à la valeur que vous percevez?"<br><br>
+      [Si budget] "D'accord. On peut structurer ça en phases — commencer par ce qui est le plus urgent et le plus risqué, puis ajouter des services au fil du temps. <strong>On peut trouver quelque chose qui respecte votre réalité aujourd'hui.</strong>"<br><br>
+      [Si valeur] "Regardons ensemble ce que ça vous coûte en ce moment : temps d'arrêt, réparations d'urgence, employés qui passent du temps sur des problèmes TI au lieu de leur vrai travail. Très souvent, notre service se finance lui-même. Voulez-vous qu'on calcule ça ensemble?"
+      <div class="obj-tip">💡 Levier : Proposer le financement. Transformer un investissement ponctuel en mensualité prévisible.</div>
     </div>
   </div>
 
-  <!-- ════ CROSS-SELL ════ -->
-  <div class="section" id="sec-crosssell">
-    <div class="section-header">
-      <div class="section-eyebrow">Ventes croisées</div>
-      <div class="section-title">Maximiser chaque <em>relation client</em></div>
-      <div class="section-intro">Chaque produit vendu est une porte vers d'autres besoins. Voici les combinaisons naturelles à proposer systématiquement.</div>
-    </div>
-
-    <div class="block-label">Combinaisons gagnantes</div>
-
-    <div class="card" style="overflow:auto;margin-bottom:20px">
-      <table class="cross-table">
-        <thead>
-          <tr>
-            <th>Produit acheté</th>
-            <th>À proposer naturellement</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td>Postes de travail</td>
-            <td>
-              <span class="pill">Support technique</span>
-              <span class="pill">Sécurité</span>
-              <span class="pill">Sauvegarde</span>
-              <span class="pill">Moniteurs + accessoires</span>
-              <span class="pill">Impression</span>
-            </td>
-          </tr>
-          <tr>
-            <td>Sécurité informatique</td>
-            <td>
-              <span class="pill">Sauvegarde & réplication</span>
-              <span class="pill">Audit d'infrastructure</span>
-              <span class="pill">Support 24/7</span>
-              <span class="pill">Pare-feu + posture + tests</span>
-            </td>
-          </tr>
-          <tr>
-            <td>Cloud / Infonuagique</td>
-            <td>
-              <span class="pill">Câblage & réseau</span>
-              <span class="pill">Téléphonie IP</span>
-              <span class="pill">Vidéoconférence</span>
-              <span class="pill">Sauvegarde cloud</span>
-            </td>
-          </tr>
-          <tr>
-            <td>Téléphonie IP</td>
-            <td>
-              <span class="pill">Vidéoconférence</span>
-              <span class="pill">Commutateurs réseau</span>
-              <span class="pill">WiFi entreprise</span>
-              <span class="pill">Câblage structuré</span>
-            </td>
-          </tr>
-          <tr>
-            <td>Déménagement / expansion</td>
-            <td>
-              <span class="pill">Câblage complet</span>
-              <span class="pill">WiFi</span>
-              <span class="pill">Téléphonie IP</span>
-              <span class="pill">Nouveaux postes</span>
-              <span class="pill">Sécurité</span>
-            </td>
-          </tr>
-          <tr>
-            <td>Infrastructure / serveurs</td>
-            <td>
-              <span class="pill">Sauvegarde & réplication</span>
-              <span class="pill">Cloud hybride</span>
-              <span class="pill">Support technique</span>
-              <span class="pill">Sécurité</span>
-            </td>
-          </tr>
-          <tr>
-            <td>Évaluation gratuite</td>
-            <td>
-              <span class="pill">Tout ce que l'évaluation révèle</span>
-              <span class="pill">Commencer par la sécurité ou la sauvegarde</span>
-            </td>
-          </tr>
-        </tbody>
-      </table>
-    </div>
-
-    <div class="divider"></div>
-
-    <div class="block-label">Situations déclencheuses — saisir l'opportunité</div>
-    <div style="display:flex;flex-direction:column;gap:10px">
-      <div class="highlight green"><strong style="color:var(--text)">Déménagement ou rénovation :</strong> Câblage + WiFi + téléphonie IP + nouveaux postes — tout peut se vendre en une seule conversation. C'est le moment idéal pour moderniser l'ensemble.</div>
-      <div class="highlight amber"><strong style="color:var(--text)">Nouveau propriétaire / reprise d'entreprise :</strong> Le nouveau dirigeant veut faire sa marque et moderniser. Infrastructure, cloud, sécurité — tout est à revoir et il a le mandat de changer.</div>
-      <div class="highlight warm"><strong style="color:var(--text)">Incident de sécurité récent :</strong> La meilleure fenêtre pour la cybersécurité ET la sauvegarde. La douleur est fraîche, l'urgence est réelle, le budget se débloque.</div>
-      <div class="highlight"><strong style="color:var(--text)">Croissance rapide :</strong> Nouveaux employés = nouveaux postes + licences + réseau + téléphones + sécurité élargie. Un client qui croît est un client actif.</div>
+  <div class="objection">
+    <div class="obj-q"><span class="obj-tag">Concurrent</span>"On a déjà quelqu'un pour ça."</div>
+    <div class="obj-a">
+      "Tant mieux — c'est important d'avoir un partenaire de confiance. Juste par curiosité : est-ce qu'ils font des évaluations de sécurité proactives régulièrement? Comment se passe leur temps de réponse en dehors des heures d'ouverture? Je ne cherche pas à remplacer qui que ce soit — parfois une deuxième opinion révèle des angles morts que personne n'avait vus."<br><br>
+      "Est-ce que ça vous dérangerait qu'on fasse une évaluation gratuite côte-à-côte? Comme ça vous avez une comparaison objective, sans aucune obligation."
+      <div class="obj-tip">💡 Levier : L'évaluation gratuite. Laisser les résultats parler — pas toi.</div>
     </div>
   </div>
+
+  <div class="objection">
+    <div class="obj-q"><span class="obj-tag">Taille</span>"On est trop petits pour être une cible."</div>
+    <div class="obj-a">
+      "C'est ce que pensaient nos clients qui ont été attaqués. En réalité, <strong>60% des victimes de cyberattaques au Québec sont des PME</strong> — précisément parce qu'elles sont moins bien protégées. Les attaques sont automatisées : les pirates ne choisissent pas leur cible par taille, ils cherchent les portes déverrouillées. Votre porte est-elle verrouillée?"
+      <div class="obj-tip">💡 Levier : Utiliser les statistiques concrètes. Rendre le risque réel et personnel.</div>
+    </div>
+  </div>
+
+  <div class="objection">
+    <div class="obj-q"><span class="obj-tag">Timing</span>"Ce n'est pas le bon moment / on attend le prochain trimestre."</div>
+    <div class="obj-a">
+      "Je comprends — les priorités et les budgets, c'est réel. La question que je me pose avec vous : les risques qu'on a identifiés, eux, peuvent-ils attendre? Si une attaque ou une panne arrive entre-temps, le coût dépasse souvent plusieurs fois l'investissement dont on parle."<br><br>
+      "On peut aussi <strong>commencer par ce qui est le plus urgent</strong> — juste la sécurité ou la sauvegarde — et construire le reste graduellement selon votre calendrier. Ça vous permettrait de protéger l'essentiel sans tout chambouler maintenant."
+      <div class="obj-tip">💡 Levier : Phaser le déploiement. Un petit oui aujourd'hui ouvre la porte au reste demain.</div>
+    </div>
+  </div>
+
+  <div class="objection">
+    <div class="obj-q"><span class="obj-tag">Complexité</span>"On n'a pas le temps de gérer ça."</div>
+    <div class="obj-a">
+      "C'est exactement pour ça qu'on existe. <strong>Vous n'avez rien à gérer</strong> — c'est notre rôle. On s'occupe de tout, à distance ou sur place, pendant que vous vous concentrez sur votre vrai métier. Nos clients nous disent souvent que depuis qu'ils travaillent avec nous, ils n'y pensent plus — et c'est exactement ce qu'on vise."
+    </div>
+  </div>
+
+  <div class="objection">
+    <div class="obj-q"><span class="obj-tag">Confiance</span>"On ne connaît pas votre entreprise."</div>
+    <div class="obj-a">
+      "Tout à fait légitime. Groupe DL est dans la région depuis 1988 — 37 ans de présence locale. On compte parmi nos clients [citer des exemples locaux si possible]. Si vous voulez, je peux vous mettre en contact avec un de nos clients dans votre secteur qui pourrait vous parler de son expérience directement. <strong>On n'a rien à cacher — on laisse nos clients parler pour nous.</strong>"
+      <div class="obj-tip">💡 Levier : Témoignages clients. Prépare une liste de références sectorielles.</div>
+    </div>
+  </div>
+
+  <div class="objection">
+    <div class="obj-q"><span class="obj-tag">Migration</span>"On a peur de changer / de migrer nos données."</div>
+    <div class="obj-a">
+      "C'est une préoccupation tout à fait légitime — une migration mal faite peut causer des problèmes réels. C'est pour ça qu'on commence toujours par une évaluation complète, on planifie chaque étape avec vous, et on s'assure que rien n'est perdu ou perturbé. <strong>On a réalisé des dizaines de migrations dans la région</strong> — on sait exactement où sont les pièges et comment les éviter. Et on ne démarre rien sans que vous ayez approuvé le plan étape par étape."
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════ -->
+<!-- 09. PHRASES D'ACCROCHE -->
+<!-- ══════════════════════════════════════════════ -->
+<div class="section" id="sec-phrases">
+  <div class="sec-eyebrow">09 — Vente terrain</div>
+  <div class="sec-title">Phrases<br><em>d'accroche terrain</em></div>
+  <div class="sec-intro">Chaque contexte appelle une approche différente. Voici les formulations testées pour chaque situation — adapte-les à ta voix, ne les récite pas mot pour mot.</div>
+
+  <div class="block-label">Appels à froid (cold calls)</div>
+  <div class="phrase-tag">Accroche universelle</div>
+  <div class="phrase">Bonjour, je représente Groupe DL dans la région — on est le partenaire TI de référence en Outaouais et dans les Laurentides depuis 37 ans. On offre des évaluations gratuites de l'infrastructure — ça vous dirait de savoir exactement où vous en êtes, sans engagement?</div>
+
+  <div class="phrase-tag">Approche consultative</div>
+  <div class="phrase">Je vous appelle pas pour vendre quelque chose aujourd'hui. Je veux juste comprendre comment vos TI fonctionnent — si tout va bien, parfait. Si on voit des zones d'amélioration, on en parle. Ça prend 20 minutes.</div>
+
+  <div class="phrase-tag">Approche statistique</div>
+  <div class="phrase">On travaille avec des entreprises comme la vôtre dans la région, et 9 fois sur 10, l'évaluation qu'on fait révèle au moins une faille de sécurité ou une inefficacité que personne n'avait vue. C'est gratuit et ça prend moins d'une heure. Vous avez rien à perdre à savoir où vous en êtes.</div>
+
+  <div class="divider"></div>
+
+  <div class="block-label">Visites terrain et réseautage</div>
+  <div class="phrase-tag">Déménagement / nouveau bureau</div>
+  <div class="phrase">J'ai vu que vous déménagez bientôt — ou que vous ouvrez un nouveau bureau. C'est exactement le bon moment pour revoir votre infrastructure TI. On aide des entreprises comme la vôtre à démarrer sur les bonnes bases : câblage, réseau, téléphonie, sécurité. Ça vous dirait qu'on en parle?</div>
+
+  <div class="phrase-tag">Après un incident de sécurité dans la région</div>
+  <div class="phrase">Vous avez peut-être entendu parler de [incident récent dans la région / secteur]. Ce genre de situation arrive plus souvent qu'on pense. On aide les entreprises à se prémunir contre ça — et à savoir exactement quel serait leur niveau d'exposition si ça leur arrivait. C'est quelque chose qui vous intéresserait de vérifier?</div>
+
+  <div class="divider"></div>
+
+  <div class="block-label">Relances — après une première rencontre</div>
+  <div class="phrase-tag">Suivi post-découverte</div>
+  <div class="phrase">Suite à notre discussion, j'ai préparé quelques observations sur ce qu'on a vu ensemble. Je voudrais vous les partager — pas pour vous faire une soumission formelle, juste pour que vous ayez une image claire de votre situation actuelle. 15 minutes cette semaine?</div>
+
+  <div class="phrase-tag">Relance après silence</div>
+  <div class="phrase">Je voulais donner suite — vous aviez mentionné [problème spécifique]. J'ai réfléchi à une approche concrète qui pourrait régler ça sans gros investissement au départ. Ça vaut la peine qu'on en parle, non?</div>
+</div>
+
+<!-- ══════════════════════════════════════════════ -->
+<!-- 10. SECTEURS -->
+<!-- ══════════════════════════════════════════════ -->
+<div class="section" id="sec-secteurs">
+  <div class="sec-eyebrow">10 — Expertise avancée</div>
+  <div class="sec-title">Connaître<br><em>chaque secteur</em></div>
+  <div class="sec-intro">Chaque industrie a ses douleurs spécifiques, ses contraintes réglementaires et ses déclencheurs d'achat. Parler le langage du secteur, c'est la différence entre un vendeur et un conseiller.</div>
+
+  <div class="sector-table">
+    <table>
+      <thead>
+        <tr>
+          <th>Secteur</th>
+          <th>Douleurs spécifiques</th>
+          <th>Solutions prioritaires</th>
+          <th>Angle d'entrée</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>🏥 Santé (cliniques, CLSC)</td>
+          <td>Confidentialité des dossiers patients (Loi 25), continuité de service absolue, conformité MSSS</td>
+          <td>Sécurité · Sauvegarde · Support 24/7 · Infrastructure</td>
+          <td>"Groupe DL est reconnu CSA par le ministère de la Santé — on connaît vos obligations."</td>
+        </tr>
+        <tr>
+          <td>📐 Architecture / Ingénierie</td>
+          <td>Fichiers volumineux (plans, BIM), mobilité sur chantier, collaboration multi-sites</td>
+          <td>Cloud · Postes puissants · Téléphonie IP · Réseau</td>
+          <td>"Comment vos équipes partagent les plans avec les chantiers? Est-ce que ça ralentit vos projets?"</td>
+        </tr>
+        <tr>
+          <td>⚖️ Services professionnels (notaires, avocats, comptables)</td>
+          <td>Confidentialité données clients, accès sécurisé à distance, conformité CPA/Barreau</td>
+          <td>Sécurité · Cloud privé · Sauvegarde · VPN</td>
+          <td>"Un dossier client qui fuite peut coûter votre permis. Comment vous protégez ces données?"</td>
+        </tr>
+        <tr>
+          <td>🏭 Manufacturier</td>
+          <td>Réseaux OT/IT, continuité de production, systèmes ERP, IoT industriel</td>
+          <td>Réseau · Infrastructure · Support · Sécurité OT</td>
+          <td>"Combien vous coûte une heure d'arrêt de production? On protège ce qui fait tourner l'usine."</td>
+        </tr>
+        <tr>
+          <td>🏫 Éducation (écoles, commissions)</td>
+          <td>Protection des données des mineurs, Loi 25, appareils nombreux, budgets serrés</td>
+          <td>Sécurité · Postes · Réseau · Impression</td>
+          <td>"La protection des données des élèves est une obligation légale — êtes-vous conformes?"</td>
+        </tr>
+        <tr>
+          <td>🏗️ Construction</td>
+          <td>Mobilité extrême (chantiers), devis, plans, communication terrain-bureau</td>
+          <td>Cloud · Téléphonie IP · WiFi · Postes mobiles</td>
+          <td>"Vos contremaîtres ont accès aux plans à jour en temps réel sur le chantier?"</td>
+        </tr>
+        <tr>
+          <td>🏛️ Organismes publics / OBNL</td>
+          <td>Processus d'appel d'offres, budgets fixes, accountability, sécurité données citoyens</td>
+          <td>Infrastructure · Sauvegarde · Sécurité · Support</td>
+          <td>"Groupe DL a une longue expérience avec le secteur public régional — on connaît vos contraintes."</td>
+        </tr>
+        <tr>
+          <td>🏨 Hôtellerie / Tourisme (Mont-Tremblant)</td>
+          <td>WiFi invités, systèmes de réservation, POS, disponibilité 24/7</td>
+          <td>Réseau · Support · Sauvegarde · Impression</td>
+          <td>"Un problème de réseau en haute saison, ça peut coûter des milliers de dollars en quelques heures."</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════ -->
+<!-- 11. CYBERSÉCURITÉ -->
+<!-- ══════════════════════════════════════════════ -->
+<div class="section" id="sec-cybersec">
+  <div class="sec-eyebrow">11 — Expertise avancée</div>
+  <div class="sec-title">Arguments<br><em>cybersécurité</em></div>
+  <div class="sec-intro">La cybersécurité est le levier de vente #1 en 2025. C'est le seul domaine où la peur est un argument légitime — parce que la menace est réelle, documentée, et proche.</div>
+
+  <div class="block-label">Les statistiques que tu dois avoir en tête</div>
+  <div class="grid-2">
+    <div class="info-card red"><div class="card-title">78%</div><div class="card-body">des entreprises canadiennes ont été victimes d'une cyberattaque réussie.</div></div>
+    <div class="info-card red"><div class="card-title">59%</div><div class="card-body">des entreprises canadiennes ont subi une attaque par ransomware.</div></div>
+    <div class="info-card red"><div class="card-title">160 000 $</div><div class="card-body">CAD — montant moyen d'une rançon payée au Canada. Et seulement 60% des données sont récupérées après paiement.</div></div>
+    <div class="info-card red"><div class="card-title">95%</div><div class="card-body">des incidents de cybersécurité commencent par du hameçonnage. Un seul clic d'un employé peut tout compromettre.</div></div>
+  </div>
+
+  <div class="divider"></div>
+
+  <div class="block-label">Les 3 menaces à expliquer simplement</div>
+
+  <div class="info-card">
+    <div class="card-title">Le ransomware — "On vous verrouille tout et on demande une rançon"</div>
+    <div class="card-body">Un logiciel malveillant chiffre toutes vos données — fichiers, bases de données, emails. Vous ne pouvez plus rien faire. Les pirates demandent de l'argent (en Bitcoin, souvent 50 000 $ à 500 000 $) pour déverrouiller. <strong>Même si vous payez, vous ne récupérez que 60% de vos données en moyenne.</strong> La seule vraie protection : sauvegarde hors-ligne et segmentation réseau.</div>
+  </div>
+
+  <div class="info-card">
+    <div class="card-title">Le hameçonnage — "Un faux email qui ressemble à votre banque"</div>
+    <div class="card-body">Un employé reçoit un email qui semble légitime — fausse facture, fausse demande du patron, fausse alerte Microsoft. Il clique. Un logiciel s'installe silencieusement. Les pirates ont maintenant accès à tout votre réseau pendant des semaines avant de frapper. <strong>Formation des employés + filtrage email = réduction de 80% du risque.</strong></div>
+  </div>
+
+  <div class="info-card">
+    <div class="card-title">La brèche de données — "Vos informations clients sont dans la rue"</div>
+    <div class="card-body">Avec la Loi 25 au Québec, si vous perdez des données personnelles de clients, vous avez l'obligation de les notifier ET d'en informer la Commission d'accès à l'information. <strong>Les amendes peuvent atteindre 25 millions $ ou 4% du chiffre d'affaires mondial.</strong> La conformité n'est plus optionnelle.</div>
+  </div>
+
+  <div class="divider"></div>
+
+  <div class="block-label">La Loi 25 — ton meilleur allié en conformité</div>
+  <div class="info-card gold">
+    <div class="card-title">Ce que tout dirigeant doit savoir sur la Loi 25 (Québec)</div>
+    <div class="card-body">
+      La Loi modernisant des dispositions législatives en matière de protection des renseignements personnels (Loi 25) est pleinement en vigueur depuis septembre 2023. Elle s'applique à <strong>toutes les entreprises</strong> qui collectent des données personnelles au Québec.<br><br>
+      <strong>Obligations clés :</strong><br>
+      · Nommer un responsable de la protection des renseignements personnels<br>
+      · Avoir un registre des violations<br>
+      · Notifier les personnes concernées et la CAI en cas de brèche<br>
+      · Politique de confidentialité accessible<br>
+      · Consentement explicite pour la collecte de données<br><br>
+      <strong>Amendes :</strong> Jusqu'à 25 M$ ou 4% du chiffre d'affaires mondial pour les infractions graves.<br><br>
+      <strong>Ton argument :</strong> "Est-ce que votre organisation est en conformité avec la Loi 25? On peut faire une évaluation de conformité en même temps que l'évaluation de sécurité — gratuitement."
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════ -->
+<!-- 12. CROSS-SELL -->
+<!-- ══════════════════════════════════════════════ -->
+<div class="section" id="sec-crosssell">
+  <div class="sec-eyebrow">12 — Expertise avancée</div>
+  <div class="sec-title">Ventes<br><em>croisées</em></div>
+  <div class="sec-intro">Le vrai revenu ne vient pas du premier contrat — il vient de l'expansion dans le compte. Chaque client est un écosystème de besoins. Voici comment les identifier et les connecter.</div>
+
+  <div class="block-label">Combos naturels — propose toujours ces paires</div>
+  <div class="sector-table">
+    <table>
+      <thead>
+        <tr>
+          <th>Produit acheté</th>
+          <th>Proposition naturelle suivante</th>
+          <th>Argument</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Postes de travail</td>
+          <td>Support technique + Sécurité + Sauvegarde</td>
+          <td>"On vous livre les postes configurés, protégés et sauvegardés. Clé en main."</td>
+        </tr>
+        <tr>
+          <td>Sécurité (pare-feu)</td>
+          <td>Sauvegarde hors-site + Support 24/7 + Évaluation posture</td>
+          <td>"Un pare-feu sans sauvegarde, c'est une porte blindée sans assurance-incendie."</td>
+        </tr>
+        <tr>
+          <td>Cloud / Infonuagique</td>
+          <td>Câblage réseau + Téléphonie IP + Vidéoconférence</td>
+          <td>"Votre infrastructure physique doit supporter vos ambitions cloud."</td>
+        </tr>
+        <tr>
+          <td>Téléphonie IP</td>
+          <td>Vidéoconférence + Commutateurs + Câblage</td>
+          <td>"La voix, la vidéo et les données sur une seule infrastructure — c'est ça l'objectif."</td>
+        </tr>
+        <tr>
+          <td>Support technique (contrat mensuel)</td>
+          <td>Toutes les solutions — le contrat donne accès à toute l'équipe</td>
+          <td>"Maintenant qu'on gère vos TI, on peut vous conseiller sur chaque décision technologique."</td>
+        </tr>
+        <tr>
+          <td>Évaluation gratuite</td>
+          <td>Tout ce que l'évaluation révèle comme lacune</td>
+          <td>Laisser les résultats créer les besoins — ne pas pré-vendre.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="divider"></div>
+
+  <div class="block-label">Déclencheurs de vente croisée à surveiller</div>
+  <ul class="bullet-list">
+    <li><strong>Déménagement ou rénovation</strong> — câblage + WiFi + téléphonie IP + postes = opportunité complète en un seul projet</li>
+    <li><strong>Nouveau propriétaire</strong> — veut moderniser, a le mandat et souvent le budget pour tout revoir</li>
+    <li><strong>Incident de sécurité</strong> — la douleur est fraîche, le budget se débloque, l'urgence est réelle</li>
+    <li><strong>Croissance rapide</strong> — nouveaux employés = nouveaux postes + licences + téléphones + sécurité élargie</li>
+    <li><strong>Fin de garantie équipement</strong> — quand les serveurs ou postes atteignent 4-5 ans, c'est le signal de renouvellement</li>
+    <li><strong>Revue annuelle</strong> — chaque année, revoir le contrat et identifier ce qui n'est pas encore couvert</li>
+  </ul>
+</div>
+
+<!-- ══════════════════════════════════════════════ -->
+<!-- 13. CONCURRENTS -->
+<!-- ══════════════════════════════════════════════ -->
+<div class="section" id="sec-concurrents">
+  <div class="sec-eyebrow">13 — Expertise avancée</div>
+  <div class="sec-title">Connaître<br><em>les concurrents</em></div>
+  <div class="sec-intro">Ne jamais dénigrer un concurrent — ça te fait paraître mesquin et inquiet. À la place : connaître leurs faiblesses, positionner tes forces, et laisser le client tirer ses propres conclusions.</div>
+
+  <div class="comp-table">
+    <table>
+      <thead>
+        <tr>
+          <th>Concurrent</th>
+          <th>Type</th>
+          <th>Forces</th>
+          <th>Faiblesses vs Groupe DL</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Les Services Informatiques ARS</td>
+          <td>MSP régional</td>
+          <td>Présence locale établie</td>
+          <td class="lose">Offre moins complète · Moins de bureaux · Moins de partenariats manufacturiers</td>
+        </tr>
+        <tr>
+          <td>Informatique Inpro</td>
+          <td>MSP régional</td>
+          <td>Clientèle fidèle</td>
+          <td class="lose">Taille limitée · Moins de ressources techniques spécialisées</td>
+        </tr>
+        <tr>
+          <td>Grandes firmes Montréal (CGI, Compugen, etc.)</td>
+          <td>MSP national</td>
+          <td>Ressources illimitées, grande marque</td>
+          <td class="lose">Pas locaux · Temps de réponse sur place médiocre · Relation impersonnelle · Prix plus élevés</td>
+        </tr>
+        <tr>
+          <td>Fournisseur TI interne (employé)</td>
+          <td>Concurrent indirect</td>
+          <td>Connaissance interne de l'entreprise</td>
+          <td class="lose">Un seul employé = un seul point de défaillance · Coût total très élevé · Pas de backup · Expertise limitée à un seul domaine</td>
+        </tr>
+        <tr>
+          <td>"On gère ça à l'interne"</td>
+          <td>Statu quo</td>
+          <td>Pas de coût additionnel perçu</td>
+          <td class="lose">Faux — coûts cachés énormes (temps perdu, pannes, risques) · Aucune expertise spécialisée</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="divider"></div>
+
+  <div class="block-label">Comment parler des concurrents sans les attaquer</div>
+  <div class="info-card gold">
+    <div class="card-title">La formule qui fonctionne</div>
+    <div class="card-body">
+      "Je ne suis pas là pour vous dire que [concurrent] fait mal son travail — je ne les connais pas dans votre cas spécifique. Ce que je peux vous dire, c'est ce que Groupe DL fait différemment : <strong>[avantage spécifique]</strong>. Est-ce que ça, c'est quelque chose qui compte pour vous?"<br><br>
+      <strong>Exemples d'avantages à positionner :</strong><br>
+      · "On est à X km de chez vous — on peut être sur place en moins d'une heure"<br>
+      · "On a 37 ans de présence dans la région — on connaît les enjeux locaux"<br>
+      · "Notre équipe technique compte des certifiés Lenovo, Cisco et Microsoft sous le même toit"<br>
+      · "On offre un support 24/7 avec intervention sur place — pas juste du remote"
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════ -->
+<!-- 14. KPIs -->
+<!-- ══════════════════════════════════════════════ -->
+<div class="section" id="sec-kpis">
+  <div class="sec-eyebrow">14 — Performance</div>
+  <div class="sec-title">KPIs et<br><em>métriques clés</em></div>
+  <div class="sec-intro">Ce qui se mesure s'améliore. Un représentant qui ne suit pas ses métriques travaille à l'aveugle. Voici les chiffres à connaître et à suivre chaque semaine.</div>
+
+  <div class="block-label">Benchmarks du marché MSP PME</div>
+  <div class="kpi-grid">
+    <div class="kpi-card">
+      <div class="kpi-label">Cycle de vente PME</div>
+      <div class="kpi-value">30–90 jours</div>
+      <div class="kpi-desc">De la première conversation à la signature. Plus tu qualifies vite, plus tu fermes vite.</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-label">Taux de conversion moyen</div>
+      <div class="kpi-value">15–30%</div>
+      <div class="kpi-desc">Des prospects qualifiés (post-évaluation) qui deviennent clients. Vise 25%+.</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-label">Nombre de contacts / jour</div>
+      <div class="kpi-value">15–25</div>
+      <div class="kpi-desc">Appels + emails + LinkedIn. Un pipeline sain nécessite une alimentation constante.</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-label">Ratio RDV / contacts</div>
+      <div class="kpi-value">1 / 10–15</div>
+      <div class="kpi-desc">Pour 10-15 tentatives de contact, vise au moins 1 rendez-vous de découverte.</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-label">Valeur annuelle moyenne client</div>
+      <div class="kpi-value">6 000–36 000 $</div>
+      <div class="kpi-desc">Selon la taille et les services. Cible toujours l'expansion dans le compte.</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-label">Taux de rétention client</div>
+      <div class="kpi-value">&gt;90%</div>
+      <div class="kpi-desc">Les MSP performants gardent plus de 90% de leurs clients d'une année à l'autre.</div>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <div class="block-label">Tes KPIs hebdomadaires à suivre</div>
+  <ul class="bullet-list">
+    <li><strong>Nombre de nouveaux prospects contactés cette semaine</strong> — objectif : 75-125/semaine</li>
+    <li><strong>Nombre de rendez-vous de découverte confirmés</strong> — objectif : 5-8/semaine</li>
+    <li><strong>Nombre d'évaluations gratuites proposées</strong> — objectif : 3-5/semaine</li>
+    <li><strong>Valeur du pipeline actif (en $)</strong> — objectif : 3× ton objectif mensuel minimum</li>
+    <li><strong>Nombre de suivis effectués sur des prospects existants</strong> — ne laisser aucun prospect sans contact depuis 14 jours</li>
+    <li><strong>Propositions envoyées cette semaine</strong> — objectif : 2-4/semaine selon le cycle</li>
+  </ul>
+</div>
+
+<!-- ══════════════════════════════════════════════ -->
+<!-- 15. MINDSET -->
+<!-- ══════════════════════════════════════════════ -->
+<div class="section" id="sec-mindset">
+  <div class="sec-eyebrow">15 — Performance</div>
+  <div class="sec-title">Mindset du<br><em>top représentant</em></div>
+  <div class="sec-intro">La technique s'apprend. Le mindset, ça se cultive. Voici ce qui sépare les représentants qui performent de ceux qui survivent.</div>
+
+  <div class="grid-2">
+    <div class="info-card blue">
+      <div class="card-title">Tu es un conseiller, pas un vendeur</div>
+      <div class="card-body">Le client le sent immédiatement si tu es là pour lui vendre quelque chose vs. pour l'aider. Rentre dans chaque conversation avec l'intention sincère de comprendre son problème — pas de placer un produit. <strong>Si ton produit ne lui convient pas, dis-le.</strong> Cette honnêteté crée plus de ventes à long terme que n'importe quelle technique.</div>
+    </div>
+    <div class="info-card green">
+      <div class="card-title">Le refus n'est pas personnel</div>
+      <div class="card-body">Un "non" signifie presque toujours "pas maintenant" ou "pas comme ça". Les meilleurs représentants entendent 10-15 "non" pour chaque "oui" — et ils continuent parce qu'ils savent que la loi des grands nombres fonctionne. <strong>La persévérance respectueuse est ton avantage.</strong></div>
+    </div>
+    <div class="info-card gold">
+      <div class="card-title">La relation d'abord, la transaction ensuite</div>
+      <div class="card-body">Dans les régions comme l'Outaouais et les Laurentides, les gens achètent à des gens qu'ils connaissent et qu'ils aiment. Investis dans les relations avant d'avoir besoin de quelque chose. <strong>Un café aujourd'hui peut valoir un contrat de 30 000 $ dans 6 mois.</strong></div>
+    </div>
+    <div class="info-card red">
+      <div class="card-title">Connais tes chiffres — tout le temps</div>
+      <div class="card-body">Tu dois savoir à tout moment où tu en es par rapport à ton objectif mensuel, combien de prospects sont dans ton pipeline, et quelles sont tes prochaines actions concrètes. <strong>Un représentant qui ne connaît pas son pipeline travaille dans le brouillard.</strong></div>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <div class="block-label">Les habitudes qui font la différence</div>
+
+  <div class="timeline">
+    <div class="tl-item">
+      <div class="tl-date">Chaque matin</div>
+      <div class="tl-title">Revue du pipeline et planification du jour</div>
+      <div class="tl-body">15 minutes maximum. Qui dois-je rappeler? Quels suivis sont en retard? Quels rendez-vous sont aujourd'hui? Quelle est ma priorité #1?</div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-date">Chaque semaine</div>
+      <div class="tl-title">Prospection active systématique</div>
+      <div class="tl-body">Bloquer du temps dédié à la prospection — jamais laisser les urgences remplir tout l'agenda. Un pipeline vide aujourd'hui = des ventes nulles dans 60 jours.</div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-date">Après chaque rencontre</div>
+      <div class="tl-title">CRM à jour dans les 2 heures</div>
+      <div class="tl-body">Notes détaillées, prochaine action planifiée, date de suivi dans le calendrier. La mémoire est trompeuse — le CRM ne l'est pas.</div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-date">Chaque mois</div>
+      <div class="tl-title">Revue clients et détection des opportunités</div>
+      <div class="tl-body">Appeler chaque client actif. Pas pour vendre — pour prendre des nouvelles. "Comment ça se passe? Est-ce qu'il y a des projets qui s'en viennent dont on devrait parler?" Un client bien suivi génère 3× plus de revenus qu'un client abandonné.</div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-date">Continu</div>
+      <div class="tl-title">Formation et veille technologique</div>
+      <div class="tl-body">Les certifications Lenovo, Cisco, Microsoft — complète-les. Lis une actualité TI par jour. Suis les certifications disponibles via les portails partenaires. Un représentant qui ne se forme pas se fait dépasser par le marché dans 18 mois.</div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════ -->
+<!-- 16. RÈGLES D'OR -->
+<!-- ══════════════════════════════════════════════ -->
+<div class="section" id="sec-regles">
+  <div class="sec-eyebrow">16 — Performance</div>
+  <div class="sec-title">Les 10 règles<br><em>d'or</em></div>
+  <div class="sec-intro">Ces règles ne sont pas des suggestions. Ce sont les principes qui séparent les représentants ordinaires de ceux qu'on appelle quand une entreprise a besoin de quelqu'un de fiable.</div>
+
+  <div class="grid-2">
+    <div class="rule-box">
+      <div class="rule-num">01</div>
+      <div class="rule-title">L'évaluation gratuite est ton meilleur outil</div>
+      <div class="rule-body">Propose-la dans les 5 premières minutes de toute conversation. C'est un pied dans la porte sans résistance, et elle révèle toujours quelque chose que le client ne savait pas.</div>
+    </div>
+    <div class="rule-box">
+      <div class="rule-num">02</div>
+      <div class="rule-title">Écouter vaut 10× plus que parler</div>
+      <div class="rule-body">La règle des 80/20 : parler 20% du temps, écouter 80%. Les meilleures ventes se font quand le client convainc lui-même de l'urgence de ses problèmes en les verbalisant.</div>
+    </div>
+    <div class="rule-box">
+      <div class="rule-num">03</div>
+      <div class="rule-title">Toujours repartir avec une prochaine étape datée</div>
+      <div class="rule-body">Jamais de "je vous rappelle" sans date. Toujours : "On se parle le [jour] à [heure]?" Un deal sans prochaine étape est un deal mort.</div>
+    </div>
+    <div class="rule-box">
+      <div class="rule-num">04</div>
+      <div class="rule-title">Vendre la douleur résolue, pas la technologie</div>
+      <div class="rule-body">Le client n'achète pas un pare-feu. Il achète la certitude de ne pas perdre 3 semaines d'activité. Toujours parler résultat, jamais fonctionnalité.</div>
+    </div>
+    <div class="rule-box">
+      <div class="rule-num">05</div>
+      <div class="rule-title">La localité est ton superpouvoir</div>
+      <div class="rule-body">37 ans de présence régionale. Connais les gens, connais les entreprises, connais les défis locaux. Les grandes firmes de Montréal ne peuvent pas répliquer ça.</div>
+    </div>
+    <div class="rule-box">
+      <div class="rule-num">06</div>
+      <div class="rule-title">Ne jamais abandonner après 1-2 tentatives</div>
+      <div class="rule-body">Les études montrent que 80% des ventes se font entre le 5e et le 12e contact. La plupart des représentants abandonnent après le 2e. La persévérance respectueuse est un avantage concurrentiel réel.</div>
+    </div>
+    <div class="rule-box">
+      <div class="rule-num">07</div>
+      <div class="rule-title">Le CRM est ton meilleur ami</div>
+      <div class="rule-body">Chaque contact, chaque note, chaque date de suivi. Un représentant avec un CRM vide travaille sur sa mémoire — et la mémoire trahit toujours au mauvais moment.</div>
+    </div>
+    <div class="rule-box">
+      <div class="rule-num">08</div>
+      <div class="rule-title">Un client satisfait en vaut 5 en prospection</div>
+      <div class="rule-body">Le bouche-à-oreille dans les régions est encore le canal le plus puissant. Chaque client bien servi est un ambassadeur potentiel. Demande systématiquement des références.</div>
+    </div>
+    <div class="rule-box">
+      <div class="rule-num">09</div>
+      <div class="rule-title">Connais tes chiffres par coeur</div>
+      <div class="rule-body">Les prix, les économies, les statistiques cyber, les comparaisons concurrentielles. Quand un client pose une question chiffrée et que tu dois chercher la réponse, tu perds de la crédibilité. Prépare-toi.</div>
+    </div>
+    <div class="rule-box">
+      <div class="rule-num">10</div>
+      <div class="rule-title">Sois humain avant d'être représentant</div>
+      <div class="rule-body">Les gens achètent à des gens qu'ils aiment et en qui ils ont confiance. Intéresse-toi sincèrement à eux, à leur entreprise, à leurs défis. La vente est une conséquence de la relation — jamais l'inverse.</div>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <div class="info-card red">
+    <div class="card-title" style="font-size:18px">La phrase à ne jamais oublier</div>
+    <div class="card-body" style="font-size:15px;line-height:1.8">"Les gens n'achètent pas ce que tu vends. Ils achètent <em>pourquoi</em> tu le vends." Groupe DL est dans la région depuis 37 ans parce que Denis Langevin voulait servir sa communauté — pas juste faire de l'argent. <strong>Incarne cette valeur dans chaque conversation, et tu n'auras jamais besoin de vendre.</strong></div>
+  </div>
+</div>
 
 </main>
 </div>
@@ -1537,20 +1687,9 @@ function show(id) {
   document.getElementById('sec-' + id).classList.add('active');
   event.currentTarget.classList.add('active');
   document.querySelector('.main').scrollTop = 0;
-  if (window.innerWidth <= 780) {
+  if (window.innerWidth <= 768) {
     document.getElementById('sidebar').classList.remove('open');
   }
-}
-
-function showSol(id, btn) {
-  document.querySelectorAll('.sol-pane').forEach(p => p.classList.remove('active'));
-  document.querySelectorAll('.sol-tab').forEach(t => t.classList.remove('active'));
-  document.getElementById('sol-' + id).classList.add('active');
-  btn.classList.add('active');
-}
-
-function toggleSidebar() {
-  document.getElementById('sidebar').classList.toggle('open');
 }
 </script>
 </body>
